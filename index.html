@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Liva — Your life, one day at a time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <style>
+        :root {
+            --bg: #0f0f1a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(20, 20, 40, 0.7);
+            --text: #f1f1f8;
+            --text-secondary: #b0b0c8;
+            --text-muted: #7b7b98;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --green: #22c55e;
+            --green-glow: rgba(34, 197, 94, 0.35);
+            --red: #ef4444;
+            --red-glow: rgba(239, 68, 68, 0.3);
+            --gold: #f59e0b;
+            --gold-glow: rgba(245, 158, 11, 0.4);
+            --blue-current: #3b82f6;
+            --blue-glow: rgba(59, 130, 246, 0.45);
+            --gray-cell: #2a2a3a;
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25);
+            --radius: 22px;
+            --radius-sm: 14px;
+            --radius-xs: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+            --nav-height: 72px;
+            --header-height: 56px;
+            --cell-size: 34px;
+            --cell-gap: 4px;
+            --gradient-primary: linear-gradient(135deg, #4F46E5, #3B82F6);
+            --gradient-secondary: linear-gradient(135deg, #06B6D4, #3B82F6);
+            --gradient-accent: linear-gradient(135deg, #A855F7, #EC4899);
+            --gradient-success: linear-gradient(135deg, #22c55e, #16a34a);
+            --gradient-warning: linear-gradient(135deg, #f59e0b, #d97706);
+            --gradient-danger: linear-gradient(135deg, #ef4444, #dc2626);
+            --gradient-bg: linear-gradient(160deg, #0f0f25 0%, #151530 25%, #1a1035 50%, #0f1a2e 75%, #0f0f25 100%);
+            --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+        }
+        [data-theme="light"] {
+            --bg: #f0f2f8;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.6);
+            --text: #111827;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border: rgba(0, 0, 0, 0.06);
+            --border-glass: rgba(0, 0, 0, 0.08);
+            --accent: #4F46E5;
+            --accent-glow: rgba(79, 70, 229, 0.2);
+            --gray-cell: #e5e7eb;
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --gradient-bg: linear-gradient(160deg, #eef0fa 0%, #e8ecf8 25%, #f0e8f8 50%, #e8f0f8 75%, #eef0fa 100%);
+            --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.75) 100%);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { font-size:16px; -webkit-tap-highlight-color:transparent; scroll-behavior:smooth; height:100%; overflow:hidden; }
+        body {
+            font-family:var(--font-primary); background:var(--bg); color:var(--text); height:100%; overflow:hidden;
+            user-select:none; -webkit-user-select:none; -webkit-font-smoothing:antialiased;
+            transition:background 0.4s ease, color 0.4s ease; position:relative;
+        }
+        body::before {
+            content:''; position:fixed; top:-40%; left:-30%; width:160%; height:160%;
+            background:radial-gradient(ellipse at 25% 15%, rgba(79,70,229,0.07) 0%, transparent 50%),
+                        radial-gradient(ellipse at 65% 55%, rgba(6,182,212,0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 45% 75%, rgba(168,85,247,0.05) 0%, transparent 45%),
+                        radial-gradient(ellipse at 80% 20%, rgba(236,72,153,0.04) 0%, transparent 40%);
+            pointer-events:none; z-index:0; transition:opacity 0.4s ease;
+        }
+        #app { position:relative; z-index:1; height:100%; max-width:500px; margin:0 auto; display:flex; flex-direction:column; overflow:hidden; }
+        ::-webkit-scrollbar { width:3px; height:3px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+        ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.12); border-radius:10px; }
+        [data-theme="light"] ::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.12); }
+
+        #auth-screen {
+            position:absolute; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+            background:var(--bg); transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+        }
+        #auth-screen.hidden { opacity:0; pointer-events:none; transform:translateY(-30px); }
+        .auth-container {
+            width:90%; max-width:400px; padding:32px 24px; border-radius:var(--radius);
+            background:var(--bg-glass); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+            border:1px solid var(--border-glass); box-shadow:var(--shadow-lg); text-align:center;
+            animation:fadeSlideUp 0.6s ease; max-height:90vh; overflow-y:auto;
+        }
+        @keyframes fadeSlideUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.04);} }
+        @keyframes cellPop { 0%{transform:scale(1);} 30%{transform:scale(1.6);z-index:10;} 100%{transform:scale(1);z-index:1;} }
+        @keyframes spin { to{transform:rotate(360deg);} }
+        @keyframes slideDown {
+            from { max-height: 0; opacity: 0; transform: translateY(-10px); }
+            to { max-height: 300px; opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { max-height: 300px; opacity: 1; transform: translateY(0); }
+            to { max-height: 0; opacity: 0; transform: translateY(-10px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .auth-logo {
+            font-family:var(--font-display); font-size:2.4rem; font-weight:700; margin-bottom:6px;
+            background:linear-gradient(135deg, #4F46E5, #3B82F6, #06B6D4, #A855F7);
+            background-size: 200% 200%;
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            animation: shimmer 3s ease infinite;
+        }
+        .auth-subtitle { color:var(--text-secondary); font-size:0.85rem; margin-bottom:24px; letter-spacing:0.3px; }
+        .auth-tabs { display:flex; gap:4px; margin-bottom:22px; background:rgba(255,255,255,0.04); border-radius:30px; padding:4px; }
+        .auth-tab {
+            flex:1; padding:10px 14px; border-radius:26px; border:none; cursor:pointer; font-weight:600;
+            font-size:0.85rem; transition:all var(--transition); background:transparent; color:var(--text-secondary);
+            font-family:var(--font-primary);
+        }
+        .auth-tab.active { background:var(--gradient-primary); color:#fff; box-shadow:0 4px 18px var(--accent-glow); }
+        .input-group { margin-bottom:12px; text-align:left; }
+        .input-group label { display:block; font-size:0.7rem; font-weight:700; margin-bottom:4px; color:var(--text-secondary); letter-spacing:0.5px; text-transform:uppercase; }
+        .input-group input, .input-group select, .input-group textarea {
+            width:100%; padding:11px 14px; border-radius:var(--radius-xs); border:1.5px solid var(--border);
+            background:rgba(255,255,255,0.03); color:var(--text); font-size:0.9rem;
+            font-family:var(--font-primary); transition:all var(--transition); outline:none; resize:vertical;
+        }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: #4F46E5; box-shadow:0 0 0 3px rgba(79,70,229,0.2), 0 0 20px rgba(79,70,229,0.1);
+            background:rgba(255,255,255,0.06);
+        }
+        .input-group textarea { min-height:80px; }
+        [data-theme="light"] .input-group input, [data-theme="light"] .input-group select, [data-theme="light"] .input-group textarea { background:rgba(255,255,255,0.7); border-color:rgba(0,0,0,0.1); color:#111827; }
+        [data-theme="light"] .input-group input:focus, [data-theme="light"] .input-group select:focus, [data-theme="light"] .input-group textarea:focus { background:rgba(255,255,255,0.95); border-color:#4F46E5; box-shadow:0 0 0 3px rgba(79,70,229,0.15); }
+        .btn {
+            width:100%; padding:12px; border-radius:30px; border:none; cursor:pointer; font-weight:700;
+            font-size:0.9rem; letter-spacing:0.4px; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-family:var(--font-primary);
+            position:relative; overflow:hidden;
+        }
+        .btn-primary {
+            background:var(--gradient-primary); color:#fff;
+            box-shadow:0 6px 22px var(--accent-glow), 0 2px 8px rgba(79,70,229,0.2);
+            margin-top:6px;
+        }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px var(--accent-glow), 0 4px 12px rgba(79,70,229,0.3); filter:brightness(1.08); }
+        .btn-primary:active { transform:scale(0.96); filter:brightness(0.95); }
+        .btn-primary:disabled { opacity:0.55; cursor:not-allowed; transform:none; box-shadow:none; filter:none; }
+        .btn-ghost { background:transparent; color:var(--accent); margin-top:8px; font-weight:600; font-size:0.8rem; }
+        .btn-sm { padding:8px 16px; border-radius:20px; font-size:0.75rem; }
+        .age-display { font-family:var(--font-mono); font-size:1rem; font-weight:600; color:var(--accent); text-align:center; margin:2px 0 8px; }
+        .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.6s linear infinite; margin-right:6px; vertical-align:middle; }
+        .error-msg { color:var(--red); font-size:0.75rem; text-align:center; margin-top:4px; min-height:18px; }
+
+        #main-app { display:none; flex-direction:column; height:100%; overflow:hidden; }
+        #main-app.active { display:flex; }
+        .app-header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; min-height:var(--header-height); z-index:10; background:transparent; flex-shrink:0; }
+        .header-title {
+            font-family:var(--font-display); font-size:1.4rem; font-weight:700; letter-spacing:-0.3px;
+            background:var(--gradient-primary);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .header-actions { display:flex; gap:8px; align-items:center; }
+        .icon-btn {
+            width:38px; height:38px; border-radius:50%; border:1.5px solid var(--border-glass);
+            background:var(--bg-glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+            cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+            transition:all 0.3s cubic-bezier(0.4,0,0.2,1); color:var(--text);
+            box-shadow:0 2px 10px rgba(0,0,0,0.08);
+        }
+        .icon-btn:hover { background:rgba(255,255,255,0.1); transform:scale(1.08); box-shadow:0 4px 16px rgba(0,0,0,0.15); }
+        .icon-btn:active { transform:scale(0.92); }
+        .theme-dot { width:22px; height:22px; border-radius:50%; background:var(--gradient-warning); cursor:pointer; transition:all var(--transition); box-shadow:0 0 18px rgba(245,158,11,0.5); border:2px solid rgba(255,255,255,0.15); }
+        [data-theme="light"] .theme-dot { background:var(--gradient-primary); box-shadow:0 0 18px rgba(79,70,229,0.5); }
+
+        .content-area { flex:1; overflow-y:auto; overflow-x:hidden; padding:0 12px 90px; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; }
+        .screen { display:none; animation:fadeSlideUp 0.4s ease; }
+        .screen.active { display:block; }
+
+        .calendar-controls { display:flex; align-items:center; gap:10px; margin:8px 0 14px; flex-wrap:wrap; justify-content:center; }
+        .zoom-btn { width:34px; height:34px; border-radius:50%; border:1.5px solid var(--border-glass); background:var(--bg-glass); backdrop-filter:blur(10px); cursor:pointer; font-size:1.2rem; font-weight:700; color:var(--text); transition:all var(--transition); display:flex; align-items:center; justify-content:center; }
+        .zoom-btn:hover { background:rgba(255,255,255,0.12); transform:scale(1.08); }
+        .zoom-btn:active { transform:scale(0.92); }
+        .zoom-label { font-family:var(--font-mono); font-size:0.8rem; color:var(--text-secondary); min-width:40px; text-align:center; }
+        .calendar-legend { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:10px; font-size:0.7rem; color:var(--text-muted); }
+        .legend-item { display:flex; align-items:center; gap:4px; }
+        .legend-dot { width:9px; height:9px; border-radius:3px; flex-shrink:0; }
+        .legend-dot.green { background:var(--green); box-shadow:0 0 6px var(--green-glow); } .legend-dot.red { background:var(--red); box-shadow:0 0 6px var(--red-glow); } .legend-dot.gray { background:var(--gray-cell); } .legend-dot.blue { background:var(--blue-current); box-shadow:0 0 8px var(--blue-glow); } .legend-dot.gold { background:var(--gold); box-shadow:0 0 8px var(--gold-glow); }
+
+        #calendar-container {
+            background:var(--bg-glass); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+            border:1px solid var(--border-glass); border-radius:var(--radius); padding:14px;
+            box-shadow:var(--shadow-card); transition:all var(--transition); overflow:hidden;
+            background:var(--gradient-card);
+        }
+        .month-header {
+            display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+            font-family:var(--font-display); font-size:1.2rem; font-weight:600;
+        }
+        .month-nav {
+            background:rgba(255,255,255,0.05); border:1.5px solid var(--border-glass); border-radius:50%;
+            width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+            transition:all var(--transition); color:var(--text);
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+        }
+        .month-nav:hover { background:rgba(255,255,255,0.12); transform:scale(1.1); box-shadow:0 4px 14px rgba(0,0,0,0.15); }
+        .month-nav:active { transform:scale(0.92); }
+        .weekdays {
+            display:grid; grid-template-columns:repeat(7, 1fr); gap:var(--cell-gap);
+            text-align:center; font-size:0.65rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;
+            letter-spacing:0.3px;
+        }
+        .calendar-grid {
+            display:grid; grid-template-columns:repeat(7, 1fr); gap:var(--cell-gap);
+        }
+        .day-cell {
+            aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+            border-radius:8px; cursor:pointer; font-weight:500; font-size:0.75rem;
+            transition:all 0.25s cubic-bezier(0.4,0,0.2,1); background:var(--gray-cell); color:var(--text);
+            position:relative; z-index:1;
+        }
+        .day-cell:hover { transform:scale(1.18); z-index:5; box-shadow:0 4px 16px rgba(255,255,255,0.2); }
+        .day-cell.green { background:var(--gradient-success); box-shadow:0 0 8px var(--green-glow); color:#fff; font-weight:600; }
+        .day-cell.red { background:var(--gradient-danger); box-shadow:0 0 8px var(--red-glow); color:#fff; font-weight:600; }
+        .day-cell.gray { background:var(--gray-cell); }
+        .day-cell.blue { background:var(--gradient-primary); box-shadow:0 0 12px var(--blue-glow); animation:pulse 2s infinite; color:#fff; font-weight:700; }
+        .day-cell.gold { background:var(--gradient-warning); box-shadow:0 0 10px var(--gold-glow); color:#000; font-weight:700; }
+        .day-cell.empty { background:transparent; pointer-events:none; }
+        .day-cell.pop { animation:cellPop 0.5s ease; }
+        .day-cell.has-reason::after {
+            content:''; position:absolute; top:3px; right:3px; width:5px; height:5px; border-radius:50%;
+            background:#fff; box-shadow:0 0 4px rgba(255,255,255,0.7);
+        }
+        .cell-tooltip {
+            position:fixed; pointer-events:none; background:var(--bg-glass); backdrop-filter:blur(20px);
+            border:1px solid var(--border-glass); padding:8px 14px; border-radius:20px; font-size:0.78rem;
+            font-weight:500; z-index:50; box-shadow:var(--shadow-lg); opacity:0; transition:opacity 0.2s ease;
+            white-space:nowrap; font-family:var(--font-primary); max-width:280px; white-space:normal;
+        }
+        .cell-tooltip.visible { opacity:1; }
+
+        .tasks-section {
+            margin-top:16px;
+            background:var(--bg-glass); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+            border:1px solid var(--border-glass); border-radius:var(--radius); padding:16px;
+            box-shadow:var(--shadow-card); background:var(--gradient-card);
+        }
+        .tasks-header {
+            display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;
+        }
+        .tasks-title {
+            font-family:var(--font-display); font-size:1.1rem; font-weight:600; flex:1; text-align:center;
+        }
+        .task-nav {
+            background:rgba(255,255,255,0.05); border:1.5px solid var(--border-glass); border-radius:50%;
+            width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+            transition:all var(--transition); color:var(--text); flex-shrink:0;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+        }
+        .task-nav:hover { background:rgba(255,255,255,0.12); transform:scale(1.1); }
+        .task-nav:active { transform:scale(0.92); }
+        .task-input-row {
+            display:flex; gap:8px; margin-bottom:10px;
+        }
+        .task-input-row input {
+            flex:1; padding:10px 14px; border-radius:24px; border:1.5px solid var(--border);
+            background:rgba(255,255,255,0.04); color:var(--text); font-size:0.85rem;
+            font-family:var(--font-primary); outline:none; transition:all var(--transition);
+        }
+        .task-input-row input:focus { border-color:#4F46E5; box-shadow:0 0 0 3px rgba(79,70,229,0.2); background:rgba(255,255,255,0.07); }
+        .task-item {
+            display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:var(--radius-xs);
+            background:rgba(255,255,255,0.03); margin-bottom:5px; transition:all var(--transition);
+            border:1px solid transparent;
+        }
+        .task-item:hover { background:rgba(255,255,255,0.07); border-color:var(--border-glass); }
+        .task-checkbox {
+            width:20px; height:20px; border-radius:50%; border:2px solid var(--border); cursor:pointer;
+            display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all var(--transition);
+        }
+        .task-checkbox.done { background:var(--gradient-success); border-color:#22c55e; color:#fff; font-size:0.7rem; }
+        .task-text { flex:1; font-size:0.85rem; }
+        .task-text.done { text-decoration:line-through; opacity:0.45; }
+        .task-delete {
+            background:none; border:none; color:var(--red); cursor:pointer; font-size:1rem; padding:4px;
+            opacity:0.6; transition:all var(--transition);
+        }
+        .task-delete:hover { opacity:1; transform:scale(1.15); }
+
+        .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:200; display:flex; align-items:center; justify-content:center; animation:fadeIn 0.3s ease; }
+        .modal-overlay.hidden { display:none; }
+        .modal-card {
+            background:var(--bg-glass); backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px);
+            border:1.5px solid var(--border-glass); border-radius:var(--radius); padding:28px 22px;
+            width:88%; max-width:360px; text-align:center; box-shadow:var(--shadow-lg);
+            animation:fadeSlideUp 0.5s ease; background:var(--gradient-card);
+        }
+        .modal-card h3 { font-family:var(--font-display); font-size:1.4rem; margin-bottom:4px; }
+        .modal-card p { color:var(--text-secondary); margin-bottom:18px; font-size:0.85rem; }
+        .reflection-btns { display:flex; gap:10px; justify-content:center; }
+        .reflection-btn { flex:1; padding:14px 8px; border-radius:var(--radius-sm); border:2px solid transparent; cursor:pointer; font-weight:700; font-size:0.82rem; transition:all 0.3s cubic-bezier(0.4,0,0.2,1); font-family:var(--font-primary); background:rgba(255,255,255,0.03); color:var(--text); }
+        .reflection-btn.btn-green { border-color:#22c55e; background:rgba(34,197,94,0.08); }
+        .reflection-btn.btn-green:hover { background:rgba(34,197,94,0.2); box-shadow:0 8px 25px var(--green-glow); transform:translateY(-3px); }
+        .reflection-btn.btn-red { border-color:#ef4444; background:rgba(239,68,68,0.08); }
+        .reflection-btn.btn-red:hover { background:rgba(239,68,68,0.2); box-shadow:0 8px 25px var(--red-glow); transform:translateY(-3px); }
+        .reflection-emoji { font-size:2.8rem; display:block; margin-bottom:4px; }
+
+        .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+        .stat-card {
+            background:var(--bg-glass); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+            border:1px solid var(--border-glass); border-radius:var(--radius-sm); padding:16px;
+            text-align:center; box-shadow:var(--shadow-card); transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+            background:var(--gradient-card);
+        }
+        .stat-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,0.2); }
+        .stat-value { font-family:var(--font-mono); font-size:1.8rem; font-weight:800; letter-spacing:-1px; background:var(--gradient-primary); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .stat-value.green-val { background:var(--gradient-success); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .stat-value.red-val { background:var(--gradient-danger); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .stat-label { font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.2px; margin-top:4px; font-weight:600; }
+        .stat-card.wide { grid-column:1 / -1; }
+        .progress-bar-wrap { background:rgba(255,255,255,0.06); border-radius:20px; height:10px; margin-top:6px; overflow:hidden; }
+        .progress-bar-fill { height:100%; border-radius:20px; transition:width 1.2s cubic-bezier(0.4,0,0.2,1); background:var(--gradient-success); }
+        .mini-chart { display:flex; align-items:flex-end; gap:3px; height:45px; margin-top:6px; justify-content:center; }
+        .mini-bar { width:10px; border-radius:4px 4px 0 0; transition:height 0.6s ease; background:var(--accent); min-height:2px; }
+        .mini-bar.green-bar { background:var(--green); } .mini-bar.red-bar { background:var(--red); }
+
+        .search-bar { width:100%; padding:11px 16px; border-radius:28px; border:1.5px solid var(--border-glass); background:var(--bg-glass); backdrop-filter:blur(14px); color:var(--text); font-size:0.85rem; outline:none; margin-bottom:12px; font-family:var(--font-primary); transition:all var(--transition); }
+        .search-bar:focus { border-color:#4F46E5; box-shadow:0 0 0 3px rgba(79,70,229,0.2), 0 0 20px rgba(79,70,229,0.08); }
+        .user-card {
+            display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:var(--radius-sm);
+            background:var(--bg-glass); backdrop-filter:blur(14px); border:1px solid var(--border-glass);
+            margin-bottom:6px; transition:all 0.3s cubic-bezier(0.4,0,0.2,1); cursor:pointer;
+            box-shadow:0 2px 8px rgba(0,0,0,0.06); background:var(--gradient-card);
+        }
+        .user-card:hover { transform:translateX(4px); border-color:#4F46E5; box-shadow:0 4px 18px rgba(79,70,229,0.15); }
+        .user-card.friend-card { cursor:pointer; }
+        .user-avatar { width:42px; height:42px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; color:#fff; letter-spacing:1px; background:var(--gradient-primary); box-shadow:0 3px 12px var(--accent-glow); }
+        .user-info { flex:1; min-width:0; }
+        .user-name { font-weight:700; font-size:0.85rem; }
+        .user-meta { font-size:0.68rem; color:var(--text-muted); }
+        .follow-btn { padding:7px 16px; border-radius:20px; border:1.5px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer; font-weight:600; font-size:0.75rem; transition:all var(--transition); font-family:var(--font-primary); white-space:nowrap; }
+        .follow-btn.following { background:var(--gradient-primary); color:#fff; border-color:transparent; }
+        .follow-btn:hover { box-shadow:0 4px 18px var(--accent-glow); transform:translateY(-1px); }
+        .follow-btn:active { transform:scale(0.95); }
+        .leaderboard-rank { font-family:var(--font-mono); font-weight:800; font-size:1.2rem; background:var(--gradient-warning); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; min-width:28px; text-align:center; }
+        .action-btn { padding:7px 14px; border-radius:18px; border:1.5px solid var(--border-glass); background:rgba(255,255,255,0.04); cursor:pointer; font-weight:600; font-size:0.7rem; color:var(--text); font-family:var(--font-primary); transition:all var(--transition); }
+        .action-btn:hover { background:rgba(255,255,255,0.08); transform:translateY(-1px); }
+        .action-btn:active { transform:scale(0.94); }
+        .action-btn.accept { border-color:#22c55e; color:#22c55e; background:rgba(34,197,94,0.06); }
+        .action-btn.accept:hover { background:rgba(34,197,94,0.15); box-shadow:0 4px 16px rgba(34,197,94,0.2); }
+        .action-btn.warn { border-color:#ef4444; color:#ef4444; background:rgba(239,68,68,0.06); }
+        .action-btn.warn:hover { background:rgba(239,68,68,0.15); box-shadow:0 4px 16px rgba(239,68,68,0.2); }
+        .friends-tabs { display:flex; gap:4px; margin:10px 0; background:rgba(255,255,255,0.04); border-radius:30px; padding:4px; }
+        .friends-tab { flex:1; padding:8px 12px; border-radius:26px; border:none; cursor:pointer; font-weight:600; font-size:0.75rem; background:transparent; color:var(--text-secondary); font-family:var(--font-primary); transition:all var(--transition); position:relative; }
+        .friends-tab.active { background:var(--gradient-primary); color:#fff; box-shadow:0 4px 16px var(--accent-glow); }
+        .badge { display:inline-block; background:var(--gradient-danger); color:#fff; padding:2px 7px; border-radius:10px; font-size:0.6rem; margin-left:4px; vertical-align:middle; font-weight:700; }
+
+        .friend-expand-card {
+            background:var(--bg-glass); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+            border:1px solid var(--border-glass); border-radius:var(--radius-sm);
+            overflow:hidden; margin-bottom:6px; margin-top:-2px;
+            box-shadow:var(--shadow-card); background:var(--gradient-card);
+        }
+        .friend-expand-inner {
+            padding:14px 16px;
+            animation:slideDown 0.3s ease forwards;
+        }
+        .friend-expand-inner.closing {
+            animation:slideUp 0.25s ease forwards;
+        }
+        .friend-stat-row {
+            display:flex; justify-content:space-between; align-items:center;
+            padding:8px 0; border-bottom:1px solid var(--border);
+        }
+        .friend-stat-row:last-child { border-bottom:none; }
+        .friend-stat-label { font-size:0.75rem; color:var(--text-secondary); font-weight:500; }
+        .friend-stat-value { font-weight:700; font-size:0.9rem; }
+        .friend-stat-value.green-text { color:#22c55e; }
+        .friend-stat-value.red-text { color:#ef4444; }
+        .friend-stat-value.gold-text { background:var(--gradient-warning); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .friend-satisfaction-bar {
+            background:rgba(255,255,255,0.06); border-radius:20px; height:8px; margin-top:10px; overflow:hidden;
+        }
+        .friend-satisfaction-fill {
+            height:100%; border-radius:20px; transition:width 0.8s ease;
+            background:var(--gradient-success);
+        }
+        .expand-icon {
+            transition:transform 0.3s ease; font-size:0.7rem; margin-left:4px; color:var(--text-muted);
+        }
+        .expand-icon.rotated { transform:rotate(180deg); }
+        .friend-actions {
+            display:flex; gap:8px; margin-top:12px;
+        }
+        .friend-actions .action-btn { flex:1; text-align:center; }
+
+        .profile-section {
+            background:var(--bg-glass); backdrop-filter:blur(18px);
+            border:1px solid var(--border-glass);
+            border-radius:var(--radius-sm); padding:18px; margin-bottom:18px;
+            background:var(--gradient-card);
+        }
+        .profile-section h4 {
+            font-size:0.78rem; text-transform:uppercase; letter-spacing:1.8px;
+            color:var(--text-muted); margin-bottom:14px; text-align:center; font-weight:700;
+        }
+        .profile-form .input-group {
+            margin-bottom:12px;
+        }
+        .profile-form .input-group label {
+            font-size:0.7rem;
+        }
+        .profile-form .input-group input {
+            background:rgba(255,255,255,0.04); border:1.5px solid var(--border-glass);
+            color:var(--text); padding:10px 14px; border-radius:var(--radius-xs);
+        }
+        .profile-form .age-display {
+            margin-bottom:8px;
+        }
+        .password-section {
+            border-top:1px solid var(--border-glass);
+            padding-top:14px;
+            margin-top:8px;
+        }
+        .password-section .input-group {
+            margin-bottom:10px;
+        }
+        .btn-save {
+            background:var(--gradient-primary); color:#fff; border:none;
+            padding:12px; border-radius:28px; font-weight:700; cursor:pointer;
+            width:100%; margin-top:8px; box-shadow:0 6px 20px var(--accent-glow);
+            transition:all 0.3s cubic-bezier(0.4,0,0.2,1); font-family:var(--font-primary);
+            font-size:0.9rem; letter-spacing:0.3px;
+        }
+        .btn-save:hover { transform:translateY(-2px); box-shadow:0 10px 28px var(--accent-glow); filter:brightness(1.08); }
+        .btn-save:active { transform:scale(0.96); }
+        .btn-save:disabled { opacity:0.55; cursor:not-allowed; transform:none; box-shadow:none; filter:none; }
+
+        .settings-section { margin-bottom:18px; }
+        .settings-section h4 { font-size:0.7rem; text-transform:uppercase; letter-spacing:1.8px; color:var(--text-muted); margin-bottom:8px; font-weight:700; }
+        .setting-row { display:flex; align-items:center; justify-content:space-between; padding:13px 16px; background:var(--bg-glass); backdrop-filter:blur(14px); border:1px solid var(--border-glass); border-radius:var(--radius-xs); margin-bottom:5px; transition:all var(--transition); background:var(--gradient-card); }
+        .setting-row:hover { border-color:rgba(79,70,229,0.3); }
+        .setting-row span { font-weight:500; font-size:0.85rem; }
+        .toggle-switch { position:relative; width:48px; height:26px; flex-shrink:0; }
+        .toggle-switch input { opacity:0; width:0; height:0; }
+        .toggle-slider { position:absolute; cursor:pointer; inset:0; background:rgba(255,255,255,0.12); border-radius:26px; transition:all var(--transition); }
+        .toggle-slider::before { content:''; position:absolute; height:20px; width:20px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:all 0.3s cubic-bezier(0.4,0,0.2,1); box-shadow:0 2px 6px rgba(0,0,0,0.2); }
+        input:checked+.toggle-slider { background:var(--gradient-primary); }
+        input:checked+.toggle-slider::before { transform:translateX(22px); }
+        .privacy-option { padding:11px 14px; border-radius:var(--radius-xs); cursor:pointer; border:2px solid transparent; background:rgba(255,255,255,0.03); margin-bottom:4px; transition:all var(--transition); font-size:0.82rem; text-align:center; font-weight:500; }
+        .privacy-option:hover { background:rgba(255,255,255,0.06); }
+        .privacy-option.selected { border-color:#4F46E5; background:rgba(79,70,229,0.08); box-shadow:0 0 0 4px rgba(79,70,229,0.06); }
+
+        .bottom-nav {
+            position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-around;
+            align-items:center; height:var(--nav-height);
+            background:rgba(20,20,40,0.85); backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px);
+            border-top:1px solid var(--border-glass); z-index:50; padding:0 4px;
+            padding-bottom:env(safe-area-inset-bottom,8px); max-width:500px; margin:0 auto;
+            border-radius:24px 24px 0 0;
+        }
+        [data-theme="light"] .bottom-nav { background:rgba(255,255,255,0.8); }
+        .nav-item { display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; padding:8px 10px; border-radius:16px; transition:all 0.3s cubic-bezier(0.4,0,0.2,1); font-size:0.63rem; font-weight:500; color:var(--text-muted); position:relative; font-family:var(--font-primary); }
+        .nav-item:hover { color:var(--text); }
+        .nav-item.active { color:#4F46E5; font-weight:700; }
+        .nav-item.active::after { content:''; position:absolute; top:-2px; width:20px; height:3px; border-radius:0 0 4px 4px; background:var(--gradient-primary); box-shadow:0 2px 8px var(--accent-glow); }
+        .nav-icon { font-size:1.2rem; }
+        .nav-badge { position:absolute; top:2px; right:-2px; width:8px; height:8px; border-radius:50%; background:var(--gradient-danger); animation:pulse 2s infinite; }
+
+        .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:300; background:var(--bg-glass); backdrop-filter:blur(22px); border:1.5px solid var(--border-glass); padding:12px 22px; border-radius:28px; font-weight:600; font-size:0.82rem; box-shadow:var(--shadow-lg); animation:fadeSlideUp 0.4s ease; text-align:center; max-width:90%; font-family:var(--font-primary); }
+        .toast.hidden { display:none; }
+
+        /* Google Sign‑in Button */
+        .google-btn {
+            background: #fff;
+            color: #333;
+            border: 1px solid #dadce0;
+            box-shadow: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: var(--font-primary);
+            transition: all 0.3s ease;
+        }
+        .google-btn:hover {
+            background: #f8f9fa;
+            border-color: #d2d3d4;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        @media (max-width:360px) { .day-cell { font-size:0.65rem; } }
+    </style>
+
+    <!-- ==================== SKELETON LOADER STYLES ==================== -->
+    <style>
+        .skeleton { background: #e0e0e0; position: relative; overflow: hidden; border-radius: 8px; }
+        .skeleton::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.55) 60%, transparent 100%);
+            transform: translateX(-100%); animation: shimmerMove 1.4s infinite linear;
+        }
+        @keyframes shimmerMove { 100% { transform: translateX(100%); } }
+        .skeleton-circle { border-radius: 50%; }
+        .skeleton-heading { height: 24px; border-radius: 10px; }
+        .skeleton-text { height: 14px; border-radius: 6px; }
+        .skeleton-btn { height: 38px; border-radius: 24px; }
+        #skeleton-loader {
+            position: absolute; inset: 0; z-index: 90; background: var(--bg);
+            display: flex; flex-direction: column; max-width: 500px; margin: 0 auto;
+            overflow: hidden; transition: opacity 0.4s ease; opacity: 1;
+        }
+        #skeleton-loader.fade-out { opacity: 0; pointer-events: none; }
+        .skeleton-user-card {
+            display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+            border-radius: var(--radius-sm); background: var(--bg-glass); backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border-glass); margin-bottom: 6px;
+        }
+        .skeleton-avatar { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; }
+        .skeleton-line { height: 12px; border-radius: 6px; margin-bottom: 6px; }
+        .skeleton-line:last-child { margin-bottom: 0; }
+        .skeleton-line.short { width: 60%; }
+        .skeleton-line.medium { width: 80%; }
+    </style>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1M2B6KDDXP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1M2B6KDDXP');
+    </script>
+</head>
+<body>
+    <div id="app">
+        <div id="auth-screen">
+            <div class="auth-container" id="auth-container">
+                <div class="auth-logo">Liva</div>
+                <p class="auth-subtitle">Your life is written one day at a time. Track every day.</p>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+                    <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+                </div>
+                <form id="auth-form" onsubmit="handleAuth(event)">
+                    <div id="auth-fields"></div>
+                    <div class="error-msg" id="auth-error"></div>
+                    <button type="submit" class="btn btn-primary" id="auth-submit-btn">Sign In</button>
+                </form>
+                <!-- Google Sign-In Button -->
+                <div style="text-align:center; margin:16px 0 8px; color:var(--text-secondary); font-size:0.8rem;">— or —</div>
+                <button class="btn google-btn" onclick="signInWithGoogle()" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" style="margin-right:8px;">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+            </div>
+        </div>
+
+        <div id="main-app">
+            <header class="app-header">
+                <span class="header-title" id="header-title">Liva</span>
+                <div class="header-actions">
+                    <div class="theme-dot" onclick="toggleTheme()" title="Toggle theme"></div>
+                    <button class="icon-btn" onclick="showNotifications()" title="Notifications" style="position:relative;">
+                        🔔<span id="notif-badge-dot" style="display:none;position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#f87171;"></span>
+                    </button>
+                </div>
+            </header>
+            <div class="content-area" id="content-area">
+                <div class="screen active" id="screen-calendar">
+                    <div class="calendar-controls">
+                        <button class="zoom-btn" onclick="zoomCalendar(-2)">−</button>
+                        <span class="zoom-label" id="zoom-label">100%</span>
+                        <button class="zoom-btn" onclick="zoomCalendar(2)">+</button>
+                        <button class="zoom-btn" onclick="resetZoom()" style="font-size:0.7rem;">↺</button>
+                    </div>
+                    <div class="calendar-legend">
+                        <span class="legend-item"><span class="legend-dot green"></span> Proud</span>
+                        <span class="legend-item"><span class="legend-dot red"></span> Unsatisfied</span>
+                        <span class="legend-item"><span class="legend-dot blue"></span> Today</span>
+                        <span class="legend-item"><span class="legend-dot gold"></span> Joined</span>
+                        <span class="legend-item"><span class="legend-dot gray"></span> Blank</span>
+                    </div>
+                    <div id="calendar-container"></div>
+                    <div style="text-align:center;margin-top:10px;">
+                        <button class="btn btn-primary" style="width:auto;padding:10px 22px;font-size:0.82rem;" onclick="openReflectionModal()">✦ How was today?</button>
+                    </div>
+                    <div class="tasks-section" id="tasks-section">
+                        <div class="tasks-header">
+                            <span class="task-nav" onclick="prevTaskDay()">◀</span>
+                            <div class="tasks-title" id="tasks-title">📋 Tasks for Today</div>
+                            <span class="task-nav" onclick="nextTaskDay()">▶</span>
+                        </div>
+                        <div class="task-input-row">
+                            <input type="text" id="task-input" placeholder="Add task..." onkeydown="if(event.key==='Enter')addTask()">
+                            <button class="btn btn-primary btn-sm" style="width:auto;flex-shrink:0;" onclick="addTask()">+ Add</button>
+                        </div>
+                        <div id="tasks-list"></div>
+                    </div>
+                </div>
+                <div class="screen" id="screen-stats"><div class="stats-grid" id="stats-grid"></div></div>
+                <div class="screen" id="screen-friends">
+                    <h3 style="font-family:var(--font-display);margin-bottom:10px;">🏆 Friends Leaderboard</h3>
+                    <div class="friends-tabs">
+                        <button class="friends-tab active" id="ftab-friends" onclick="switchFriendsTab('friends')">👥 Friends</button>
+                        <button class="friends-tab" id="ftab-discover" onclick="switchFriendsTab('discover')">🌍 Global</button>
+                        <button class="friends-tab" id="ftab-requests" onclick="switchFriendsTab('requests')">📩 Request <span class="badge" id="req-badge" style="display:none;">0</span></button>
+                    </div>
+                    <div id="friends-list-section">
+                        <input type="text" class="search-bar" placeholder="🔍 Search friends..." oninput="filterMyFriends(this.value)" id="friend-search">
+                        <div id="friends-list"></div>
+                    </div>
+                    <div id="friends-discover-section" style="display:none;">
+                        <input type="text" class="search-bar" placeholder="🔍 Search users..." oninput="filterDiscoverUsers(this.value)" id="discover-search">
+                        <div id="discover-list"></div>
+                    </div>
+                    <div id="friends-requests-section" style="display:none;">
+                        <input type="text" class="search-bar" placeholder="🔍 Search requests..." oninput="filterRequestUsers(this.value)" id="requests-search">
+                        <div id="requests-list"></div>
+                    </div>
+                </div>
+                <div class="screen" id="screen-settings">
+                    <div class="profile-section" id="profile-section">
+                        <h4>👤 Profile</h4>
+                        <form class="profile-form" onsubmit="saveProfile(event)">
+                            <div class="input-group">
+                                <label>Your Name</label>
+                                <input type="text" id="profile-name" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Birthday</label>
+                                <input type="date" id="profile-dob" onchange="updateProfileAge()" required>
+                            </div>
+                            <div class="age-display" id="profile-age-display">Age: 0</div>
+                            <div class="input-group">
+                                <label>Country</label>
+                                <input type="text" id="profile-country" required>
+                            </div>
+                            <div class="password-section">
+                                <h4 style="margin-bottom:8px;">🔒 Update password</h4>
+                                <div class="input-group">
+                                    <label>Current password</label>
+                                    <input type="password" id="current-password" placeholder="Only fill in if changing password">
+                                </div>
+                                <div class="input-group">
+                                    <label>New password</label>
+                                    <input type="password" id="new-password" placeholder="min 6 characters">
+                                </div>
+                                <div class="input-group">
+                                    <label>Confirm new password</label>
+                                    <input type="password" id="confirm-password" placeholder="retype new password">
+                                </div>
+                            </div>
+                            <p id="profile-error" style="color:var(--red);font-size:0.75rem;text-align:center;min-height:18px;"></p>
+                            <button type="submit" class="btn-save" id="profile-save-btn">💾 Save profile</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-section"><h4>PRIVACY</h4><div id="privacy-options"></div></div>
+                    <div class="settings-section"><h4>VISIBILITY CONTROLS</h4><div id="visibility-toggles"></div></div>
+                    <div class="settings-section"><h4>ACCOUNT</h4>
+                        <div class="setting-row" onclick="logout()" style="cursor:pointer;justify-content:center;">
+                            <span style="color:#f87171;">🚪 Log out</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="bottom-nav">
+                <div class="nav-item active" data-screen="calendar" onclick="switchScreen('calendar')"><span class="nav-icon">📅</span> Home</div>
+                <div class="nav-item" data-screen="stats" onclick="switchScreen('stats')"><span class="nav-icon">📊</span> Analysis</div>
+                <div class="nav-item" data-screen="friends" onclick="switchScreen('friends')"><span class="nav-icon">👥</span> Friends</div>
+                <div class="nav-item" data-screen="settings" onclick="switchScreen('settings')"><span class="nav-icon">⚙️</span> Settings</div>
+            </nav>
+        </div>
+
+        <!-- ==================== FULL-PAGE SKELETON LOADER ==================== -->
+        <div id="skeleton-loader" aria-hidden="true">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px; min-height:56px;">
+                <div class="skeleton skeleton-heading" style="width:60px; height:24px;"></div>
+                <div style="display:flex; gap:8px;">
+                    <div class="skeleton skeleton-circle" style="width:22px; height:22px;"></div>
+                    <div class="skeleton skeleton-circle" style="width:38px; height:38px;"></div>
+                </div>
+            </div>
+            <div style="flex:1; padding:0 12px 90px; overflow:hidden;">
+                <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin:8px 0 14px;">
+                    <div class="skeleton" style="width:34px; height:34px; border-radius:50%;"></div>
+                    <div class="skeleton" style="width:40px; height:16px;"></div>
+                    <div class="skeleton" style="width:34px; height:34px; border-radius:50%;"></div>
+                    <div class="skeleton" style="width:34px; height:34px; border-radius:50%;"></div>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; margin-bottom:10px;">
+                    <div class="skeleton" style="width:48px; height:12px;"></div>
+                    <div class="skeleton" style="width:48px; height:12px;"></div>
+                    <div class="skeleton" style="width:48px; height:12px;"></div>
+                    <div class="skeleton" style="width:48px; height:12px;"></div>
+                </div>
+                <div style="background:var(--bg-glass); border:1px solid var(--border-glass); border-radius:22px; padding:14px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <div class="skeleton" style="width:32px; height:32px; border-radius:50%;"></div>
+                        <div class="skeleton" style="width:120px; height:20px;"></div>
+                        <div class="skeleton" style="width:32px; height:32px; border-radius:50%;"></div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px;">
+                        <div class="skeleton" style="height:12px; margin-bottom:4px;"></div>
+                        <div class="skeleton" style="height:12px; margin-bottom:4px;"></div>
+                        <div class="skeleton" style="height:12px; margin-bottom:4px;"></div>
+                        <div class="skeleton" style="height:12px; margin-bottom:4px;"></div>
+                        <div class="skeleton" style="height:12px; margin-bottom:4px;"></div>
+                        <div class="skeleton" style="height:12px; margin-bottom:4px;"></div>
+                        <div class="skeleton" style="height:12px; margin-bottom:4px;"></div>
+                        <script>
+                            for(let i=0;i<35;i++){
+                                document.write('<div class="skeleton" style="aspect-ratio:1; border-radius:8px;"></div>');
+                            }
+                        </script>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top:10px;">
+                    <div class="skeleton skeleton-btn" style="width:180px; margin:0 auto;"></div>
+                </div>
+                <div style="margin-top:16px; background:var(--bg-glass); border:1px solid var(--border-glass); border-radius:22px; padding:16px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                        <div class="skeleton" style="width:32px; height:32px; border-radius:50%;"></div>
+                        <div class="skeleton" style="width:140px; height:20px;"></div>
+                        <div class="skeleton" style="width:32px; height:32px; border-radius:50%;"></div>
+                    </div>
+                    <div style="display:flex; gap:8px; margin-bottom:10px;">
+                        <div class="skeleton" style="flex:1; height:38px; border-radius:24px;"></div>
+                        <div class="skeleton" style="width:60px; height:38px; border-radius:24px;"></div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                        <div class="skeleton" style="height:36px; border-radius:10px;"></div>
+                        <div class="skeleton" style="height:36px; border-radius:10px; width:70%;"></div>
+                        <div class="skeleton" style="height:36px; border-radius:10px; width:50%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:space-around; align-items:center; height:72px; background:rgba(20,20,40,0.85); backdrop-filter:blur(28px); border-top:1px solid rgba(255,255,255,0.1); border-radius:24px 24px 0 0; padding-bottom:8px;">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
+                    <div class="skeleton" style="width:20px; height:20px; border-radius:4px;"></div>
+                    <div class="skeleton" style="width:32px; height:10px;"></div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
+                    <div class="skeleton" style="width:20px; height:20px; border-radius:4px;"></div>
+                    <div class="skeleton" style="width:32px; height:10px;"></div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
+                    <div class="skeleton" style="width:20px; height:20px; border-radius:4px;"></div>
+                    <div class="skeleton" style="width:32px; height:10px;"></div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
+                    <div class="skeleton" style="width:20px; height:20px; border-radius:4px;"></div>
+                    <div class="skeleton" style="width:32px; height:10px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay hidden" id="reflection-modal">
+            <div class="modal-card">
+                <span class="reflection-emoji">🎨</span>
+                <h3>How was today?</h3>
+                <div class="reflection-btns">
+                    <button class="reflection-btn btn-green" onclick="reflectDay('green')"><span style="font-size:1.5rem;">🟢</span><br>Proud of today</button>
+                    <button class="reflection-btn btn-red" onclick="reflectDay('red')"><span style="font-size:1.5rem;">🔴</span><br>Unsatisfied day</button>
+                </div>
+                <button style="margin-top:12px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.78rem;" onclick="closeReflectionModal()">Skip for now</button>
+            </div>
+        </div>
+
+        <div class="modal-overlay hidden" id="reason-modal">
+            <div class="modal-card">
+                <span class="reflection-emoji" id="reason-emoji">💬</span>
+                <h3 id="reason-question">What made you feel this way?</h3>
+                <div class="input-group" style="margin-top:12px;">
+                    <textarea id="reason-input" placeholder="Any thoughts, event or note you want to store" rows="3"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="saveReason()">Save</button>
+                <button style="margin-top:10px;background:rgba(255,255,255,0.05);border:1px solid var(--border-glass);color:var(--text-secondary);cursor:pointer;font-size:0.78rem;padding:8px 20px;border-radius:20px;font-family:var(--font-primary);" onclick="skipReason()">⏭️ Skip</button>
+            </div>
+        </div>
+
+        <div class="toast hidden" id="toast"></div>
+        <div class="cell-tooltip" id="cell-tooltip"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <script>
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async function(OneSignal) {
+            await OneSignal.init({
+                appId: "a967870d-57cd-4285-ac21-00f3267b31e4",
+            });
+        });
+
+        (function() {
+            const firebaseConfig = {
+                apiKey: "AIzaSyBgnOqsBSEgE21f2uSFt6uEG6xYVL8Bsns",
+                authDomain: "lifecanvas-f7ae7.firebaseapp.com",
+                databaseURL: "https://lifecanvas-f7ae7-default-rtdb.firebaseio.com",
+                projectId: "lifecanvas-f7ae7",
+                storageBucket: "lifecanvas-f7ae7.firebasestorage.app",
+                messagingSenderId: "1019226242609",
+                appId: "1:1019226242609:web:6f2847fa6080276e01df10"
+            };
+
+            let firebaseReady = false;
+            let auth, db;
+            try {
+                firebase.initializeApp(firebaseConfig);
+                auth = firebase.auth();
+                db = firebase.database();
+                firebaseReady = true;
+                console.log('🔥 Firebase initialized');
+            } catch (e) {
+                console.warn('Firebase init error:', e.message);
+                firebaseReady = false;
+            }
+
+            const APP = {
+                user: null,
+                uid: null,
+                theme: 'dark',
+                currentScreen: 'calendar',
+                calendarZoom: 34,
+                currentViewYear: new Date().getFullYear(),
+                currentViewMonth: new Date().getMonth(),
+                calendarData: {},
+                dayReasons: {},
+                pendingColor: null,
+                tasks: {},
+                selectedTaskDate: new Date().toISOString().split('T')[0],
+                followers: {},
+                following: {},
+                friendRequests: {},
+                friendsTab: 'friends',
+                expandedFriendUid: null,
+                settings: { privacy: 'public', hideAge: false, hideCountry: false, hideCalendar: false, hideStats: false },
+                notifications: [],
+                lastReminderTime: null,
+                notificationPermission: 'default',
+            };
+
+            function saveLocal(key, data) { try { localStorage.setItem('lifecanvas_'+key, JSON.stringify(data)); } catch(e){} }
+            function loadLocal(key) { try { const d=localStorage.getItem('lifecanvas_'+key); return d ? JSON.parse(d) : null; } catch(e){ return null; } }
+            function saveAllLocal() {
+                saveLocal('calendar', APP.calendarData); saveLocal('settings', APP.settings);
+                saveLocal('followers', APP.followers); saveLocal('following', APP.following);
+                saveLocal('friendRequests', APP.friendRequests);
+                saveLocal('theme', APP.theme); saveLocal('notifications', APP.notifications);
+                saveLocal('lastReminder', APP.lastReminderTime);
+                saveLocal('dayReasons', APP.dayReasons); saveLocal('tasks', APP.tasks);
+                if(APP.user) saveLocal('user', APP.user); if(APP.uid) saveLocal('uid', APP.uid);
+            }
+            function loadAllLocal() {
+                APP.calendarData = loadLocal('calendar') || {};
+                APP.settings = loadLocal('settings') || { privacy:'public', hideAge:false, hideCountry:false, hideCalendar:false, hideStats:false };
+                APP.followers = loadLocal('followers') || {}; APP.following = loadLocal('following') || {};
+                APP.friendRequests = loadLocal('friendRequests') || {};
+                APP.theme = loadLocal('theme') || 'dark'; APP.notifications = loadLocal('notifications') || [];
+                APP.lastReminderTime = loadLocal('lastReminder') || null;
+                APP.dayReasons = loadLocal('dayReasons') || {};
+                APP.tasks = loadLocal('tasks') || {};
+                APP.user = loadLocal('user') || null; APP.uid = loadLocal('uid') || null;
+                APP.selectedTaskDate = new Date().toISOString().split('T')[0];
+            }
+
+            function dbRef(path) { if(!firebaseReady||!db) return null; return db.ref(path); }
+            async function dbSet(path, value) { if(!firebaseReady||!db) return false; try{ await db.ref(path).set(value); return true; }catch(e){ console.warn(e); return false; } }
+            async function dbUpdate(path, value) { if(!firebaseReady||!db) return false; try{ await db.ref(path).update(value); return true; }catch(e){ console.warn(e); return false; } }
+            async function dbGet(path) { if(!firebaseReady||!db) return null; try{ const snap = await db.ref(path).once('value'); return snap.val(); }catch(e){ console.warn(e); return null; } }
+
+            async function syncCalendarToFirebase() { if(!firebaseReady||!APP.uid) return; await dbSet(`users/${APP.uid}/calendar`, APP.calendarData); }
+            async function syncReasonsToFirebase() { if(!firebaseReady||!APP.uid) return; await dbSet(`users/${APP.uid}/reasons`, APP.dayReasons); }
+            async function syncTasksToFirebase() { if(!firebaseReady||!APP.uid) return; await dbSet(`users/${APP.uid}/tasks`, APP.tasks); }
+            async function syncSettingsToFirebase() {
+                if(!firebaseReady||!APP.uid) return;
+                await dbUpdate(`users/${APP.uid}/settings`, APP.settings);
+                if(APP.settings.privacy==='public') await updatePublicProfile();
+                else await dbSet(`publicProfiles/${APP.uid}`, null);
+            }
+            async function updatePublicProfile() {
+                if(!firebaseReady||!APP.uid||!APP.user) return;
+                if(APP.settings.privacy!=='public') { await dbSet(`publicProfiles/${APP.uid}`, null); return; }
+                const stats = calculateStats();
+                const publicData = {
+                    name: APP.settings.hideAge?'Anonymous':APP.user.name,
+                    country: APP.settings.hideCountry?'Hidden':APP.user.country,
+                    age: APP.settings.hideAge?null:APP.user.age,
+                    gender: APP.user.gender||'unspecified',
+                    consistency: stats.satisfaction,
+                    greenDays: stats.greenDays,
+                    redDays: stats.redDays,
+                    joinedDate: APP.user.joinedDate,
+                    privacy: 'public',
+                };
+                await dbUpdate(`publicProfiles/${APP.uid}`, publicData);
+            }
+
+            async function syncFriendRequestsToFirebase() {
+                if(!firebaseReady||!APP.uid) return;
+                await dbUpdate(`users/${APP.uid}/friendRequests`, APP.friendRequests);
+            }
+            async function syncFollowDataToFirebase() {
+                if(!firebaseReady||!APP.uid) return;
+                await dbUpdate(`users/${APP.uid}/following`, APP.following);
+                await dbUpdate(`users/${APP.uid}/followers`, APP.followers);
+            }
+
+            async function loadFromFirebase() {
+                if(!firebaseReady||!APP.uid) return;
+                const allData = await dbGet(`users/${APP.uid}`);
+                if(allData) {
+                    if(allData.calendar) APP.calendarData = {...APP.calendarData, ...allData.calendar};
+                    if(allData.settings) APP.settings = {...APP.settings, ...allData.settings};
+                    if(allData.followers) APP.followers = {...APP.followers, ...allData.followers};
+                    if(allData.following) APP.following = {...APP.following, ...allData.following};
+                    if(allData.friendRequests) APP.friendRequests = {...APP.friendRequests, ...allData.friendRequests};
+                    if(allData.reasons) APP.dayReasons = {...APP.dayReasons, ...allData.reasons};
+                    if(allData.tasks) APP.tasks = {...APP.tasks, ...allData.tasks};
+                    if(allData.profile && !APP.user) APP.user = allData.profile;
+                }
+                saveAllLocal();
+            }
+
+            function toggleTheme() { APP.theme = APP.theme==='dark'?'light':'dark'; applyTheme(); saveAllLocal(); refreshCalendarIfVisible(); }
+            function applyTheme() {
+                document.documentElement.setAttribute('data-theme', APP.theme);
+                const dot = document.querySelector('.theme-dot');
+                if(dot) { dot.style.background = APP.theme==='light'?'linear-gradient(135deg, #4F46E5, #3B82F6)':'linear-gradient(135deg, #f59e0b, #d97706)'; dot.style.boxShadow = APP.theme==='light'?'0 0 18px rgba(79,70,229,0.5)':'0 0 18px rgba(245,158,11,0.5)'; }
+            }
+
+            function switchAuthTab(tab) {
+                document.getElementById('tab-login').classList.toggle('active', tab==='login');
+                document.getElementById('tab-signup').classList.toggle('active', tab==='signup');
+                renderAuthFields(tab);
+                document.getElementById('auth-submit-btn').textContent = tab==='login'?'Sign In':'Create Account';
+                document.getElementById('auth-form').setAttribute('data-mode', tab);
+                document.getElementById('auth-error').textContent = '';
+            }
+            function renderAuthFields(mode) {
+                const container = document.getElementById('auth-fields');
+                if(mode==='login') {
+                    container.innerHTML = `<div class="input-group"><label>Email</label><input type="email" id="auth-email" placeholder="your@email.com" required autocomplete="email"></div><div class="input-group"><label>Password</label><input type="password" id="auth-password" placeholder="Your password" required autocomplete="current-password"></div>`;
+                } else {
+                    container.innerHTML = `<div class="input-group"><label>Full Name</label><input type="text" id="auth-name" placeholder="Your full name" required></div><div class="input-group"><label>Email</label><input type="email" id="auth-email" placeholder="your@email.com" required autocomplete="email"></div><div class="input-group"><label>Password</label><input type="password" id="auth-password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password"></div><div class="input-group"><label>Date of Birth</label><input type="date" id="auth-dob" onchange="calcAuthAge()" required></div><div class="age-display" id="auth-age-display"></div><div class="input-group"><label>Country</label><input type="text" id="auth-country" placeholder="e.g. United States" required></div><div class="input-group"><label>Gender (optional)</label><select id="auth-gender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="non-binary">Non-binary</option></select></div>`;
+                }
+            }
+            function calcAuthAge() {
+                const dobVal = document.getElementById('auth-dob')?.value;
+                const display = document.getElementById('auth-age-display');
+                if(dobVal && display) { const age = calculateAge(new Date(dobVal)); display.textContent = `Age: ${age}`; }
+            }
+            function calculateAge(dob) { const today=new Date(); let age=today.getFullYear()-dob.getFullYear(); const m=today.getMonth()-dob.getMonth(); if(m<0||(m===0&&today.getDate()<dob.getDate())) age--; return Math.max(0,age); }
+            function showAuthError(msg) { document.getElementById('auth-error').textContent = msg; }
+
+            async function handleAuth(e) {
+                e.preventDefault();
+                const mode = document.getElementById('auth-form').getAttribute('data-mode')||'login';
+                const email = document.getElementById('auth-email')?.value?.trim();
+                const password = document.getElementById('auth-password')?.value;
+                const submitBtn = document.getElementById('auth-submit-btn');
+                if(!email||!password) { showAuthError('Please fill in all required fields'); return; }
+                if(password.length<6) { showAuthError('Password must be at least 6 characters'); return; }
+                submitBtn.disabled=true; submitBtn.innerHTML='<span class="spinner"></span> Please wait...'; showAuthError('');
+                try {
+                    if(mode==='signup') {
+                        const name = document.getElementById('auth-name')?.value?.trim();
+                        const dobVal = document.getElementById('auth-dob')?.value;
+                        const country = document.getElementById('auth-country')?.value?.trim();
+                        const gender = document.getElementById('auth-gender')?.value||'';
+                        if(!name||!dobVal||!country) { showAuthError('Please fill in all required fields'); submitBtn.disabled=false; submitBtn.textContent='Create Account'; return; }
+                        const dob=new Date(dobVal); const age=calculateAge(dob);
+                        if(age<10) { showAuthError('You must be at least 10 years old'); submitBtn.disabled=false; submitBtn.textContent='Create Account'; return; }
+                        if(age>120) { showAuthError('Please enter a valid date of birth'); submitBtn.disabled=false; submitBtn.textContent='Create Account'; return; }
+                        const userCred = await auth.createUserWithEmailAndPassword(email, password);
+                        const uid = userCred.user.uid; APP.uid=uid;
+                        APP.user = { name, email, dob:dobVal, age, country, gender, joinedDate: new Date().toISOString().split('T')[0], joinedTimestamp: Date.now() };
+                        APP.calendarData[APP.user.joinedDate]='gold';
+                        APP.followers={}; APP.following={}; APP.friendRequests={}; APP.dayReasons = {}; APP.tasks = {};
+                        APP.settings = { privacy:'public', hideAge:false, hideCountry:false, hideCalendar:false, hideStats:false };
+                        await dbUpdate(`users/${uid}/profile`, APP.user);
+                        await dbSet(`users/${uid}/calendar`, APP.calendarData);
+                        await dbSet(`users/${uid}/reasons`, {});
+                        await dbSet(`users/${uid}/tasks`, {});
+                        await dbSet(`users/${uid}/settings`, APP.settings);
+                        await dbSet(`users/${uid}/friendRequests`, {});
+                        await dbSet(`users/${uid}/followers`, {});
+                        await dbSet(`users/${uid}/following`, {});
+                        if(APP.settings.privacy==='public') await updatePublicProfile();
+                        saveAllLocal(); showMainApp(); refreshAll(); showToast('✨ Welcome to Liva, '+name+'!');
+                    } else {
+                        const userCred = await auth.signInWithEmailAndPassword(email, password);
+                        const uid = userCred.user.uid; APP.uid=uid;
+                        const profile = await dbGet(`users/${uid}/profile`);
+                        if(profile) APP.user = profile;
+                        else { APP.user = { name: email.split('@')[0], email, dob:'1995-01-01', age:calculateAge(new Date('1995-01-01')), country:'Unknown', gender:'', joinedDate:new Date().toISOString().split('T')[0], joinedTimestamp:Date.now() }; await dbUpdate(`users/${uid}/profile`, APP.user); }
+                        await loadFromFirebase();
+                        if(!APP.calendarData[APP.user.joinedDate]) { APP.calendarData[APP.user.joinedDate]='gold'; await syncCalendarToFirebase(); }
+                        saveAllLocal(); showMainApp(); refreshAll(); showToast('👋 Welcome back, '+APP.user.name+'!');
+                    }
+                } catch(err) {
+                    if(err.code==='auth/user-not-found'||err.code==='auth/wrong-password') showAuthError('Invalid email or password');
+                    else if(err.code==='auth/email-already-in-use') showAuthError('Email already registered.');
+                    else if(err.code==='auth/too-many-requests') showAuthError('Too many attempts. Try later.');
+                    else if(err.code==='auth/network-request-failed') showAuthError('Network error.');
+                    else showAuthError(err.message||'Authentication failed');
+                }
+                submitBtn.disabled=false; submitBtn.textContent = mode==='login'?'Sign In':'Create Account';
+            }
+
+            async function signInWithGoogle() {
+                if (!firebaseReady || !auth) {
+                    showAuthError('Auth service unavailable');
+                    return;
+                }
+                const provider = new firebase.auth.GoogleAuthProvider();
+                try {
+                    const result = await auth.signInWithPopup(provider);
+                    const user = result.user;
+                    APP.uid = user.uid;
+                    const profile = await dbGet(`users/${user.uid}/profile`);
+                    if (!profile) {
+                        const name = user.displayName || user.email.split('@')[0];
+                        const dob = '1995-01-01';
+                        const age = calculateAge(new Date(dob));
+                        const country = 'Unknown';
+                        const gender = '';
+                        APP.user = {
+                            name,
+                            email: user.email,
+                            dob,
+                            age,
+                            country,
+                            gender,
+                            joinedDate: new Date().toISOString().split('T')[0],
+                            joinedTimestamp: Date.now()
+                        };
+                        APP.calendarData = {};
+                        APP.calendarData[APP.user.joinedDate] = 'gold';
+                        APP.followers = {}; APP.following = {}; APP.friendRequests = {}; APP.dayReasons = {}; APP.tasks = {};
+                        APP.settings = { privacy:'public', hideAge:false, hideCountry:false, hideCalendar:false, hideStats:false };
+                        await dbUpdate(`users/${user.uid}/profile`, APP.user);
+                        await dbSet(`users/${user.uid}/calendar`, APP.calendarData);
+                        await dbSet(`users/${user.uid}/reasons`, {});
+                        await dbSet(`users/${user.uid}/tasks`, {});
+                        await dbSet(`users/${user.uid}/settings`, APP.settings);
+                        await dbSet(`users/${user.uid}/friendRequests`, {});
+                        await dbSet(`users/${user.uid}/followers`, {});
+                        await dbSet(`users/${user.uid}/following`, {});
+                        if (APP.settings.privacy === 'public') {
+                            const stats = calculateStats();
+                            await dbUpdate(`publicProfiles/${user.uid}`, {
+                                name: APP.user.name,
+                                country: APP.user.country,
+                                age: APP.user.age,
+                                gender: '',
+                                consistency: stats.satisfaction,
+                                greenDays: stats.greenDays,
+                                redDays: stats.redDays,
+                                joinedDate: APP.user.joinedDate,
+                                privacy: 'public'
+                            });
+                        }
+                        saveAllLocal();
+                        showMainApp(); refreshAll(); showToast('✨ Welcome to Liva, '+APP.user.name+'!');
+                    } else {
+                        APP.user = profile;
+                        await loadFromFirebase();
+                        if (!APP.calendarData[APP.user.joinedDate]) {
+                            APP.calendarData[APP.user.joinedDate] = 'gold';
+                            await syncCalendarToFirebase();
+                        }
+                        saveAllLocal();
+                        showMainApp(); refreshAll(); showToast('👋 Welcome back, '+APP.user.name+'!');
+                    }
+                } catch (err) {
+                    console.warn('Google sign-in error:', err);
+                    if (err.code === 'auth/popup-closed-by-user') {
+                        // User closed popup – do nothing
+                    } else if (err.code === 'auth/account-exists-with-different-credential') {
+                        showAuthError('An account already exists with the same email but different sign-in method.');
+                    } else {
+                        showAuthError(err.message || 'Google sign-in failed');
+                    }
+                }
+            }
+
+            async function logout() { if(confirm('Log out? Your data is saved.')) { saveAllLocal(); if(firebaseReady&&auth&&auth.currentUser) try{await auth.signOut();}catch(e){} APP.user=null; APP.uid=null; APP.calendarData={}; APP.followers={}; APP.following={}; APP.friendRequests={}; APP.dayReasons={}; APP.tasks={}; APP.expandedFriendUid=null; showAuthScreen(); switchAuthTab('login'); } }
+            function showAuthScreen() { document.getElementById('auth-screen').classList.remove('hidden'); document.getElementById('main-app').classList.remove('active'); switchAuthTab('login'); }
+            function showMainApp() { document.getElementById('auth-screen').classList.add('hidden'); document.getElementById('main-app').classList.add('active'); document.getElementById('header-title').textContent='Liva'; }
+
+            function switchScreen(name) {
+                APP.currentScreen=name; document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+                const screenEl=document.getElementById('screen-'+name); if(screenEl) screenEl.classList.add('active');
+                document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+                const navItem=document.querySelector(`.nav-item[data-screen="${name}"]`); if(navItem) navItem.classList.add('active');
+                if(name==='calendar') { refreshCalendar(); refreshTasks(); }
+                if(name==='stats') refreshStats();
+                if(name==='friends') { refreshFriendsView(); }
+                if(name==='settings') refreshSettings();
+                document.getElementById('content-area').scrollTop=0;
+            }
+
+            function refreshAll() { refreshCalendar(); refreshStats(); refreshFriendsView(); refreshSettings(); refreshTasks(); updateReqBadge(); }
+            function refreshCalendarIfVisible() { if(APP.currentScreen==='calendar') refreshCalendar(); }
+
+            function prevMonth() {
+                APP.currentViewMonth--;
+                if (APP.currentViewMonth < 0) { APP.currentViewMonth = 11; APP.currentViewYear--; }
+                refreshCalendar();
+            }
+            function nextMonth() {
+                APP.currentViewMonth++;
+                if (APP.currentViewMonth > 11) { APP.currentViewMonth = 0; APP.currentViewYear++; }
+                refreshCalendar();
+            }
+
+            function refreshCalendar() {
+                const container = document.getElementById('calendar-container');
+                if (!APP.user) { container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px;">Sign in to see your calendar</p>'; return; }
+                const year = APP.currentViewYear;
+                const month = APP.currentViewMonth;
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month+1, 0).getDate();
+                const today = new Date();
+                const todayKey = today.toISOString().split('T')[0];
+                const joinedKey = APP.user.joinedDate;
+                const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+                const cellSize = APP.calendarZoom;
+                const gap = Math.max(2, Math.round(cellSize * 0.12));
+                container.style.setProperty('--cell-gap', gap + 'px');
+                document.getElementById('zoom-label').textContent = Math.round((cellSize / 34) * 100) + '%';
+
+                let html = '';
+                html += `<div class="month-header">
+                    <span class="month-nav" onclick="prevMonth()">◀</span>
+                    <span>${monthNames[month]} ${year}</span>
+                    <span class="month-nav" onclick="nextMonth()">▶</span>
+                </div>`;
+                html += `<div class="weekdays">`;
+                ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d => html += `<div>${d}</div>`);
+                html += `</div><div class="calendar-grid">`;
+
+                for (let i = 0; i < firstDay; i++) {
+                    html += `<div class="day-cell empty"></div>`;
+                }
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateKey = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+                    let cls = 'gray';
+                    if (dateKey === joinedKey) cls = 'gold';
+                    else if (dateKey === todayKey) cls = 'blue';
+                    else if (APP.calendarData[dateKey] === 'green') cls = 'green';
+                    else if (APP.calendarData[dateKey] === 'red') cls = 'red';
+                    if (APP.dayReasons[dateKey]) cls += ' has-reason';
+                    html += `<div class="day-cell ${cls}" data-date="${dateKey}" style="width:${cellSize}px; height:${cellSize}px; font-size:${Math.max(0.65, cellSize/34*0.75)}rem;" onclick="onCellClick(event,'${dateKey}')" onmouseenter="showCellTooltip(event,'${dateKey}')" onmouseleave="hideCellTooltip()">${day}</div>`;
+                }
+                html += `</div>`;
+                container.innerHTML = html;
+            }
+
+            function zoomCalendar(delta) { APP.calendarZoom = Math.max(20, Math.min(50, APP.calendarZoom + delta)); refreshCalendar(); }
+            function resetZoom() { APP.calendarZoom = 34; refreshCalendar(); }
+
+            function onCellClick(e, dateKey) {
+                const cell = e.target.closest('.day-cell'); if (!cell || cell.classList.contains('empty')) return;
+                cell.classList.add('pop'); setTimeout(() => cell.classList.remove('pop'), 500);
+                APP.selectedTaskDate = dateKey;
+                refreshTasks();
+                const status = APP.calendarData[dateKey];
+                const reason = APP.dayReasons[dateKey];
+                const todayKey = new Date().toISOString().split('T')[0];
+                let message = '';
+                if (dateKey === APP.user?.joinedDate) message = '⭐ The day you joined Liva!';
+                else if (status === 'green') message = '🟢 ' + formatDate(dateKey) + ' — A day you were proud of';
+                else if (status === 'red') message = '🔴 ' + formatDate(dateKey) + ' — Not satisfied';
+                else if (dateKey > todayKey) message = '⚪ ' + formatDate(dateKey) + ' — Future day';
+                else message = '⚪ ' + formatDate(dateKey) + ' — Unmarked day';
+                if (reason) message += ' 💬 Reason: ' + reason;
+                showToast(message);
+                if (dateKey === todayKey && !status) { openReflectionModal(); return; }
+            }
+
+            function showCellTooltip(e, dateKey) {
+                const cell = e.target.closest('.day-cell'); if (!cell || cell.classList.contains('empty')) return;
+                const tip = document.getElementById('cell-tooltip');
+                const status = APP.calendarData[dateKey];
+                const reason = APP.dayReasons[dateKey];
+                let txt = status === 'green' ? '🟢 Proud' : status === 'red' ? '🔴 Unsatisfied' : status === 'gold' ? '⭐ Joined' : '⚪ Unmarked';
+                if (reason) txt += ' 💬 ' + reason;
+                tip.textContent = formatDate(dateKey) + ' — ' + txt;
+                tip.style.left = (e.clientX + 15) + 'px'; tip.style.top = (e.clientY - 40) + 'px'; tip.classList.add('visible');
+            }
+            function hideCellTooltip() { document.getElementById('cell-tooltip').classList.remove('visible'); }
+            function formatDate(key) { const d = new Date(key+'T00:00:00'); return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }); }
+
+            function openReflectionModal() {
+                const today = new Date().toISOString().split('T')[0];
+                if (APP.calendarData[today] && APP.calendarData[today] !== 'gold') { showToast('Today already marked'); return; }
+                document.getElementById('reflection-modal').classList.remove('hidden');
+            }
+            function closeReflectionModal() { document.getElementById('reflection-modal').classList.add('hidden'); }
+
+            async function reflectDay(color) {
+                APP.pendingColor = color; closeReflectionModal();
+                const modal = document.getElementById('reason-modal');
+                const question = document.getElementById('reason-question');
+                const emoji = document.getElementById('reason-emoji');
+                if (color === 'green') { question.textContent = 'What made you proud today?'; emoji.textContent = '🟢'; }
+                else { question.textContent = 'Why unsatisfied?'; emoji.textContent = '🔴'; }
+                document.getElementById('reason-input').value = '';
+                modal.classList.remove('hidden');
+            }
+
+            async function saveReason() {
+                const reason = document.getElementById('reason-input').value.trim();
+                const today = new Date().toISOString().split('T')[0];
+                const color = APP.pendingColor; if (!color) { closeReasonModal(); return; }
+                APP.calendarData[today] = color;
+                if (reason) APP.dayReasons[today] = reason; else delete APP.dayReasons[today];
+                APP.pendingColor = null;
+                saveAllLocal(); await syncCalendarToFirebase(); await syncReasonsToFirebase();
+                if (APP.settings.privacy === 'public') await updatePublicProfile();
+                closeReasonModal(); refreshCalendar(); refreshStats();
+                showToast(color === 'green' ? '🟢 Saved. Day marked proud!' : '🔴 Saved. Day marked unsatisfied.');
+                APP.lastReminderTime = Date.now(); document.getElementById('notif-badge-dot').style.display = 'none'; saveAllLocal();
+            }
+
+            function skipReason() {
+                const today = new Date().toISOString().split('T')[0];
+                const color = APP.pendingColor; if (!color) { closeReasonModal(); return; }
+                APP.calendarData[today] = color; delete APP.dayReasons[today]; APP.pendingColor = null;
+                saveAllLocal(); syncCalendarToFirebase(); if (APP.settings.privacy === 'public') updatePublicProfile();
+                closeReasonModal(); refreshCalendar(); refreshStats();
+                showToast(color === 'green' ? '🟢 Day marked proud!' : '🔴 Day marked unsatisfied.');
+                APP.lastReminderTime = Date.now(); document.getElementById('notif-badge-dot').style.display = 'none'; saveAllLocal();
+            }
+
+            function closeReasonModal() { document.getElementById('reason-modal').classList.add('hidden'); APP.pendingColor = null; }
+
+            function getTasksForDate(dateKey) {
+                if (!APP.tasks[dateKey]) APP.tasks[dateKey] = [];
+                return APP.tasks[dateKey];
+            }
+            function prevTaskDay() {
+                const d = new Date(APP.selectedTaskDate + 'T00:00:00');
+                d.setDate(d.getDate() - 1);
+                APP.selectedTaskDate = d.toISOString().split('T')[0];
+                refreshTasks();
+            }
+            function nextTaskDay() {
+                const d = new Date(APP.selectedTaskDate + 'T00:00:00');
+                d.setDate(d.getDate() + 1);
+                APP.selectedTaskDate = d.toISOString().split('T')[0];
+                refreshTasks();
+            }
+            function refreshTasks() {
+                const list = document.getElementById('tasks-list');
+                const title = document.getElementById('tasks-title');
+                if (!APP.user) { list.innerHTML = '<p style="text-align:center;color:var(--text-muted);">Sign in to manage tasks</p>'; return; }
+                const dateKey = APP.selectedTaskDate;
+                const tasks = getTasksForDate(dateKey);
+                title.textContent = `📋 ${formatDate(dateKey)}`;
+                if (tasks.length === 0) {
+                    list.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:10px;">No task for this day. Add one!</p>';
+                    return;
+                }
+                const incomplete = tasks.filter(t => !t.done);
+                const completed = tasks.filter(t => t.done);
+                const allTasks = [...incomplete, ...completed];
+                list.innerHTML = allTasks.map(task => {
+                    const originalIndex = tasks.indexOf(task);
+                    return `
+                    <div class="task-item">
+                        <div class="task-checkbox ${task.done ? 'done' : ''}" onclick="toggleTask(${originalIndex})">
+                            ${task.done ? '✓' : ''}
+                        </div>
+                        <span class="task-text ${task.done ? 'done' : ''}">${escapeHtml(task.text)}</span>
+                        <button class="task-delete" onclick="deleteTask(${originalIndex})">🗑️</button>
+                    </div>`;
+                }).join('');
+            }
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+            async function addTask() {
+                if (!APP.user) return;
+                const input = document.getElementById('task-input');
+                const text = input.value.trim();
+                if (!text) return;
+                const tasks = getTasksForDate(APP.selectedTaskDate);
+                tasks.push({ id: Date.now(), text, done: false });
+                input.value = '';
+                saveAllLocal(); await syncTasksToFirebase();
+                refreshTasks();
+            }
+            async function toggleTask(index) {
+                const tasks = getTasksForDate(APP.selectedTaskDate);
+                if (index < 0 || index >= tasks.length) return;
+                const task = tasks[index];
+                task.done = !task.done;
+                if (task.done) {
+                    tasks.splice(index, 1);
+                    tasks.push(task);
+                } else {
+                    tasks.splice(index, 1);
+                    const firstIncompleteIndex = tasks.findIndex(t => t.done);
+                    if (firstIncompleteIndex === -1) tasks.push(task);
+                    else tasks.splice(firstIncompleteIndex, 0, task);
+                }
+                saveAllLocal(); await syncTasksToFirebase();
+                refreshTasks();
+            }
+            async function deleteTask(index) {
+                const tasks = getTasksForDate(APP.selectedTaskDate);
+                if (index < 0 || index >= tasks.length) return;
+                tasks.splice(index, 1);
+                saveAllLocal(); await syncTasksToFirebase();
+                refreshTasks();
+            }
+
+            function calculateStats() {
+                if(!APP.user) return {age:0,greenDays:0,redDays:0,satisfaction:0,currentStreak:0,longestStreak:0,monthlyData:[]};
+                const dob=new Date(APP.user.dob), today=new Date();
+                let green=0,red=0; Object.values(APP.calendarData).forEach(v=>{if(v==='green')green++;if(v==='red')red++;});
+                const total=green+red, satisfaction=total>0?Math.round((green/total)*100):0;
+                let cur=0,long=0,temp=0; const iter=new Date(dob); while(iter<=today) { const k=iter.toISOString().split('T')[0]; if(APP.calendarData[k]==='green'){temp++;long=Math.max(long,temp);}else temp=0; iter.setDate(iter.getDate()+1); }
+                const check=new Date(today); while(check>=dob) { const k=check.toISOString().split('T')[0]; if(APP.calendarData[k]==='green') cur++; else break; check.setDate(check.getDate()-1); }
+                const monthly=[]; for(let m=0;m<6;m++){ const md=new Date(today.getFullYear(),today.getMonth()-m,1), mk=md.toISOString().slice(0,7); let mg=0,mr=0; const im=new Date(md), em=new Date(today.getFullYear(),today.getMonth()-m+1,0); while(im<=em&&im<=today){ const k=im.toISOString().split('T')[0]; if(APP.calendarData[k]==='green')mg++;if(APP.calendarData[k]==='red')mr++; im.setDate(im.getDate()+1); } monthly.unshift({month:mk,green:mg,red:mr}); }
+                return {age:APP.user.age,greenDays:green,redDays:red,satisfaction,currentStreak:cur,longestStreak:long,monthlyData:monthly};
+            }
+
+            function refreshStats() {
+                const grid=document.getElementById('stats-grid'); if(!APP.user){ grid.innerHTML='<p style="text-align:center;color:var(--text-muted);grid-column:1/-1;">Sign in to see statistics</p>'; return; }
+                const s=calculateStats(); const maxM=Math.max(1,...s.monthlyData.map(d=>d.green+d.red));
+                const bars=s.monthlyData.map(d=>{const t=d.green+d.red; const h=Math.max(4,(t/maxM)*40); return `<div class="mini-bar" style="height:${h}px;background:${d.green>=d.red?'var(--green)':'var(--red)'};" title="${d.month}: ${d.green}🟢 ${d.red}🔴"></div>`;}).join('');
+                grid.innerHTML=`
+                    <div class="stat-card"><div class="stat-value">${s.age}</div><div class="stat-label">Current Age</div></div>
+                    <div class="stat-card"><div class="stat-value green-val">${s.greenDays.toLocaleString()}</div><div class="stat-label">Proud days</div></div>
+                    <div class="stat-card"><div class="stat-value red-val">${s.redDays.toLocaleString()}</div><div class="stat-label">Unsatisfied days</div></div>
+                    <div class="stat-card"><div class="stat-value">${s.satisfaction}%</div><div class="stat-label">Consistency %</div>
+                        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${s.satisfaction}%;"></div></div></div>
+                    <div class="stat-card"><div class="stat-value green-val">${s.currentStreak}</div><div class="stat-label">Current consistent days</div></div>
+                    <div class="stat-card"><div class="stat-value">${s.longestStreak}</div><div class="stat-label">Best consistent streak</div></div>
+                    <div class="stat-card wide"><div class="stat-label">Weekly progress</div><div class="mini-chart">${bars}</div></div>
+                `;
+            }
+
+            function switchFriendsTab(tab) {
+                APP.friendsTab = tab;
+                APP.expandedFriendUid = null;
+                document.getElementById('ftab-friends').classList.toggle('active', tab==='friends');
+                document.getElementById('ftab-discover').classList.toggle('active', tab==='discover');
+                document.getElementById('ftab-requests').classList.toggle('active', tab==='requests');
+                document.getElementById('friends-list-section').style.display = tab==='friends' ? '' : 'none';
+                document.getElementById('friends-discover-section').style.display = tab==='discover' ? '' : 'none';
+                document.getElementById('friends-requests-section').style.display = tab==='requests' ? '' : 'none';
+
+                if(tab==='friends') refreshMyFriendsList();
+                else if(tab==='discover') refreshDiscoverUsers();
+                else refreshFriendRequests();
+            }
+
+            function refreshFriendsView() {
+                if(APP.friendsTab==='discover') refreshDiscoverUsers();
+                else if(APP.friendsTab==='requests') refreshFriendRequests();
+                else refreshMyFriendsList();
+            }
+
+            // Helper: generate skeleton placeholder cards for friends lists
+            function showSkeletonCards(container, count = 4) {
+                let html = '';
+                for (let i = 0; i < count; i++) {
+                    html += `
+                        <div class="skeleton-user-card">
+                            <div class="skeleton skeleton-avatar"></div>
+                            <div style="flex:1;">
+                                <div class="skeleton skeleton-line medium" style="width:70%;"></div>
+                                <div class="skeleton skeleton-line short" style="width:50%;"></div>
+                            </div>
+                            <div class="skeleton" style="width:60px; height:28px; border-radius:14px;"></div>
+                        </div>`;
+                }
+                container.innerHTML = html;
+            }
+
+            async function sendFriendRequest(targetUid) {
+                if(!APP.uid || !targetUid || APP.uid === targetUid) {
+                    showToast('Cannot send request');
+                    return;
+                }
+                try {
+                    APP.friendRequests[targetUid] = 'sent';
+                    await dbSet(`users/${APP.uid}/friendRequests/${targetUid}`, 'sent');
+                    await dbSet(`users/${targetUid}/friendRequests/${APP.uid}`, 'received');
+                    saveAllLocal();
+                    showToast('✅ Friend request sent!');
+                    refreshDiscoverUsers();
+                    updateReqBadge();
+                } catch(err) {
+                    console.warn('Send request error:', err);
+                    showToast('❌ Error sending request');
+                }
+            }
+
+            async function acceptFriendRequest(fromUid) {
+                if(!APP.uid || !fromUid) return;
+                try {
+                    const now = Date.now();
+                    APP.following[fromUid] = now;
+                    APP.followers[fromUid] = now;
+                    await dbSet(`users/${APP.uid}/following/${fromUid}`, now);
+                    await dbSet(`users/${APP.uid}/followers/${fromUid}`, now);
+                    delete APP.friendRequests[fromUid];
+                    await dbSet(`users/${APP.uid}/friendRequests/${fromUid}`, null);
+                    await dbSet(`users/${fromUid}/following/${APP.uid}`, now);
+                    await dbSet(`users/${fromUid}/followers/${APP.uid}`, now);
+                    await dbSet(`users/${fromUid}/friendRequests/${APP.uid}`, 'accepted');
+                    saveAllLocal();
+                    showToast('✅ Friend added!');
+                    refreshFriendRequests();
+                    refreshMyFriendsList();
+                    updateReqBadge();
+                } catch(err) {
+                    console.warn('Accept error:', err);
+                    showToast('❌ Error accepting request');
+                }
+            }
+
+            async function rejectFriendRequest(uid) {
+                if(!APP.uid || !uid) return;
+                try {
+                    delete APP.friendRequests[uid];
+                    await dbSet(`users/${APP.uid}/friendRequests/${uid}`, null);
+                    await dbSet(`users/${uid}/friendRequests/${APP.uid}`, null);
+                    saveAllLocal();
+                    showToast('Request declined');
+                    refreshFriendRequests();
+                    updateReqBadge();
+                } catch(err) {
+                    console.warn('Reject error:', err);
+                }
+            }
+
+            async function removeFriend(targetUid) {
+                if(!APP.uid || !targetUid) return;
+                if(!confirm('Remove this friend?')) return;
+                try {
+                    delete APP.following[targetUid];
+                    delete APP.followers[targetUid];
+                    await dbSet(`users/${APP.uid}/following/${targetUid}`, null);
+                    await dbSet(`users/${APP.uid}/followers/${targetUid}`, null);
+                    await dbSet(`users/${targetUid}/following/${APP.uid}`, null);
+                    await dbSet(`users/${targetUid}/followers/${APP.uid}`, null);
+                    delete APP.friendRequests[targetUid];
+                    await dbSet(`users/${APP.uid}/friendRequests/${targetUid}`, null);
+                    await dbSet(`users/${targetUid}/friendRequests/${APP.uid}`, null);
+                    APP.expandedFriendUid = null;
+                    saveAllLocal();
+                    showToast('Friend removed');
+                    refreshMyFriendsList();
+                } catch(err) {
+                    console.warn('Remove error:', err);
+                }
+            }
+
+            async function toggleFriendExpand(friendUid) {
+                if(APP.expandedFriendUid === friendUid) {
+                    APP.expandedFriendUid = null;
+                } else {
+                    APP.expandedFriendUid = friendUid;
+                }
+                refreshMyFriendsList();
+            }
+
+            async function refreshMyFriendsList(filter = '') {
+                const list = document.getElementById('friends-list');
+                if(!APP.user) { list.innerHTML='<p style="text-align:center;color:var(--text-muted);">Sign in to see friends</p>'; return; }
+                if(!firebaseReady) { list.innerHTML='<p style="text-align:center;color:var(--text-muted);">Offline – cannot load</p>'; return; }
+                // Show skeleton cards while loading
+                showSkeletonCards(list, 4);
+
+                try {
+                    const friendUids = Object.entries(APP.following)
+                        .filter(([uid, val]) => typeof val === 'number' && APP.followers[uid])
+                        .map(([uid]) => uid);
+
+                    if(friendUids.length === 0) {
+                        list.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px;">No friends yet. Discover and add friends!</p>';
+                        return;
+                    }
+
+                    const profiles = {};
+                    for(const uid of friendUids) {
+                        const p = await dbGet(`publicProfiles/${uid}`);
+                        if(p) profiles[uid] = p;
+                    }
+
+                    const searchVal = filter.toLowerCase();
+
+                    let displayFriends = Object.entries(profiles).map(([uid, p]) => ({
+                        uid,
+                        name: p.name || 'Unknown',
+                        country: p.country || '?',
+                        age: p.age || '?',
+                        consistency: p.consistency || 0,
+                        greenDays: p.greenDays || 0,
+                        redDays: p.redDays || 0,
+                        joinedDate: p.joinedDate || '?',
+                    }));
+
+                    if(searchVal) {
+                        displayFriends = displayFriends.filter(f =>
+                            f.name.toLowerCase().includes(searchVal) ||
+                            f.country.toLowerCase().includes(searchVal)
+                        );
+                    }
+
+                    if(displayFriends.length === 0) {
+                        list.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px;">No friends match your search.</p>';
+                        return;
+                    }
+
+                    displayFriends.sort((a,b) => b.consistency - a.consistency);
+
+                    list.innerHTML = displayFriends.map((f, i) => {
+                        const init = (f.name || '?')[0].toUpperCase();
+                        const isExpanded = APP.expandedFriendUid === f.uid;
+
+                        let html = `<div class="user-card friend-card" onclick="toggleFriendExpand('${f.uid}')">
+                            <div class="leaderboard-rank">${i+1}</div>
+                            <div class="user-avatar" style="background:#5b8def;">${init}</div>
+                            <div class="user-info">
+                                <div class="user-name">${f.name}</div>
+                                <div class="user-meta">${f.country} · ${f.age}y · ${f.consistency}% consistency</div>
+                            </div>
+                            <span class="expand-icon ${isExpanded?'rotated':''}">▼</span>
+                        </div>`;
+
+                        if(isExpanded) {
+                            html += `<div class="friend-expand-card" id="expand-${f.uid}">
+                                <div class="friend-expand-inner">
+                                    <div style="text-align:center;margin-bottom:8px;">
+                                        <div class="user-avatar" style="background:#5b8def;width:50px;height:50px;font-size:1.3rem;margin:0 auto;display:flex;align-items:center;justify-content:center;">${init}</div>
+                                        <div style="font-weight:700;font-size:1rem;margin-top:6px;">${f.name}</div>
+                                        <div style="font-size:0.7rem;color:var(--text-muted);">Joined ${formatDate(f.joinedDate)}</div>
+                                    </div>
+                                    <div class="friend-stat-row">
+                                        <span class="friend-stat-label">🎂 Age</span>
+                                        <span class="friend-stat-value gold-text">${f.age} years</span>
+                                    </div>
+                                    <div class="friend-stat-row">
+                                        <span class="friend-stat-label">🟢 Proud days</span>
+                                        <span class="friend-stat-value green-text">${f.greenDays.toLocaleString()}</span>
+                                    </div>
+                                    <div class="friend-stat-row">
+                                        <span class="friend-stat-label">🔴 Unsatisfied days</span>
+                                        <span class="friend-stat-value red-text">${f.redDays.toLocaleString()}</span>
+                                    </div>
+                                    <div class="friend-stat-row">
+                                        <span class="friend-stat-label">📊 Consistency</span>
+                                        <span class="friend-stat-value" style="background:linear-gradient(135deg,#4ade80,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${f.consistency}%</span>
+                                    </div>
+                                    <div class="friend-satisfaction-bar">
+                                        <div class="friend-satisfaction-fill" style="width:${f.consistency}%;"></div>
+                                    </div>
+                                    <div class="friend-actions">
+                                        <button class="action-btn warn" onclick="event.stopPropagation();removeFriend('${f.uid}')">✕ Remove Friend</button>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }
+
+                        return html;
+                    }).join('');
+
+                } catch(err) {
+                    list.innerHTML='<p style="text-align:center;color:var(--red);">Error loading friends</p>';
+                    console.warn('Load friends error:', err);
+                }
+            }
+
+            async function refreshDiscoverUsers(filter = '') {
+                const list = document.getElementById('discover-list');
+                if(!APP.user) { list.innerHTML='<p style="text-align:center;color:var(--text-muted);">Sign in to discover users</p>'; return; }
+                if(!firebaseReady) { list.innerHTML='<p style="text-align:center;color:var(--text-muted);">Offline – cannot load</p>'; return; }
+                showSkeletonCards(list, 4);
+                try {
+                    const snap = await db.ref('publicProfiles').once('value');
+                    const profiles = snap.val() || {};
+                    let users = Object.entries(profiles)
+                        .filter(([uid]) => uid !== APP.uid)
+                        .map(([uid, p]) => ({ uid, ...p }));
+
+                    const reqSnap = await dbGet(`users/${APP.uid}/friendRequests`);
+                    if(reqSnap) APP.friendRequests = reqSnap;
+                    const fSnap = await dbGet(`users/${APP.uid}/following`);
+                    if(fSnap) APP.following = fSnap;
+
+                    const searchVal = filter.toLowerCase();
+                    if(searchVal) {
+                        users = users.filter(u => (u.name||'').toLowerCase().includes(searchVal) || (u.country||'').toLowerCase().includes(searchVal));
+                    }
+
+                    if(users.length === 0) {
+                        list.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px;">No users found.</p>';
+                        return;
+                    }
+
+                    list.innerHTML = users.map(u => {
+                        const init = (u.name || '?')[0].toUpperCase();
+                        const isFriend = !!APP.following[u.uid] && typeof APP.following[u.uid] === 'number';
+                        const sentReq = APP.friendRequests[u.uid] === 'sent';
+                        const receivedReq = APP.friendRequests[u.uid] === 'received';
+
+                        let btn = '';
+                        if(isFriend) {
+                            btn = '<span class="action-btn" style="color:var(--green);border-color:var(--green);">✓ Friends</span>';
+                        } else if(sentReq) {
+                            btn = '<span class="action-btn" style="opacity:0.7;">⏳ Sent</span>';
+                        } else if(receivedReq) {
+                            btn = `<button class="action-btn accept" onclick="event.stopPropagation();acceptFriendRequest('${u.uid}')">✓ Accept</button>`;
+                        } else {
+                            btn = `<button class="action-btn" onclick="event.stopPropagation();sendFriendRequest('${u.uid}')">➕ Add</button>`;
+                        }
+
+                        return `<div class="user-card">
+                            <div class="user-avatar" style="background:#5b8def;">${init}</div>
+                            <div class="user-info">
+                                <div class="user-name">${u.name||'Unknown'}</div>
+                                <div class="user-meta">${u.country||'?'} · ${u.age||'?'}y</div>
+                            </div>
+                            <div>${btn}</div>
+                        </div>`;
+                    }).join('');
+
+                    updateReqBadge();
+                } catch(err) {
+                    list.innerHTML='<p style="text-align:center;color:var(--red);">Error loading users</p>';
+                    console.warn(err);
+                }
+            }
+
+            async function refreshFriendRequests(filter = '') {
+                const list = document.getElementById('requests-list');
+                if(!APP.uid) { list.innerHTML = '<p style="text-align:center;color:var(--text-muted);">Please login</p>'; return; }
+                showSkeletonCards(list, 2);
+                try {
+                    const reqSnap = await dbGet(`users/${APP.uid}/friendRequests`);
+                    const reqs = reqSnap || {};
+                    APP.friendRequests = reqs;
+
+                    let received = Object.entries(reqs).filter(([key, val]) => val === 'received');
+
+                    if(received.length === 0) {
+                        list.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px;">No pending friend requests</p>';
+                        updateReqBadge();
+                        return;
+                    }
+
+                    const profiles = {};
+                    for(const [uid] of received) {
+                        const ps = await dbGet(`publicProfiles/${uid}`);
+                        profiles[uid] = ps || { name: 'Unknown User', country: '?' };
+                    }
+
+                    const searchVal = filter.toLowerCase();
+                    if(searchVal) {
+                        received = received.filter(([uid]) => {
+                            const p = profiles[uid];
+                            return (p.name || '').toLowerCase().includes(searchVal) ||
+                                   (p.country || '').toLowerCase().includes(searchVal);
+                        });
+                    }
+
+                    if(received.length === 0) {
+                        list.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px;">No requests match your search.</p>';
+                        updateReqBadge();
+                        return;
+                    }
+
+                    list.innerHTML = received.map(([uid]) => {
+                        const p = profiles[uid];
+                        const init = (p.name || '?')[0].toUpperCase();
+                        return `<div class="user-card">
+                            <div class="user-avatar" style="background:#5b8def;">${init}</div>
+                            <div class="user-info">
+                                <div class="user-name">${p.name||'Unknown'}</div>
+                                <div class="user-meta">${p.country||'?'} · wants to be friends</div>
+                            </div>
+                            <div style="display:flex;gap:4px;">
+                                <button class="action-btn accept" onclick="acceptFriendRequest('${uid}')">✓ Accept</button>
+                                <button class="action-btn warn" onclick="rejectFriendRequest('${uid}')">✕ Decline</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+
+                    updateReqBadge();
+                    saveAllLocal();
+                } catch(err) {
+                    list.innerHTML = '<p style="text-align:center;color:var(--red);">Error loading requests</p>';
+                    console.warn(err);
+                }
+            }
+
+            function filterMyFriends(val) { refreshMyFriendsList(val); }
+            function filterDiscoverUsers(val) { refreshDiscoverUsers(val); }
+            function filterRequestUsers(val) { refreshFriendRequests(val); }
+
+            async function updateReqBadge() {
+                if(!APP.uid) return;
+                try {
+                    if(firebaseReady) {
+                        const snap = await dbGet(`users/${APP.uid}/friendRequests`);
+                        if(snap) APP.friendRequests = snap;
+                    }
+                    const count = Object.entries(APP.friendRequests).filter(([k,v]) => v === 'received').length;
+                    const badge = document.getElementById('req-badge');
+                    if(badge) {
+                        badge.textContent = count;
+                        badge.style.display = count > 0 ? 'inline' : 'none';
+                    }
+                } catch(e) {}
+            }
+
+            function updateProfileAge() {
+                const dobVal = document.getElementById('profile-dob')?.value;
+                const display = document.getElementById('profile-age-display');
+                if (dobVal && display) {
+                    const age = calculateAge(new Date(dobVal));
+                    display.textContent = `Age: ${age}`;
+                }
+            }
+
+            function renderProfileForm() {
+                if (!APP.user) return;
+                document.getElementById('profile-name').value = APP.user.name || '';
+                document.getElementById('profile-dob').value = APP.user.dob || '';
+                document.getElementById('profile-country').value = APP.user.country || '';
+                updateProfileAge();
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+                document.getElementById('profile-error').textContent = '';
+            }
+
+            async function saveProfile(e) {
+                e.preventDefault();
+                const name = document.getElementById('profile-name').value.trim();
+                const dobVal = document.getElementById('profile-dob').value;
+                const country = document.getElementById('profile-country').value.trim();
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+
+                const errorEl = document.getElementById('profile-error');
+                const saveBtn = document.getElementById('profile-save-btn');
+
+                if (!name || !dobVal || !country) {
+                    errorEl.textContent = 'Name, birthday and country are required.';
+                    return;
+                }
+                const dob = new Date(dobVal);
+                const age = calculateAge(dob);
+                if (age < 10 || age > 120) {
+                    errorEl.textContent = 'Age must be between 10 and 120.';
+                    return;
+                }
+
+                if (newPassword || confirmPassword || currentPassword) {
+                    if (!currentPassword) {
+                        errorEl.textContent = 'Current password is required to change password.';
+                        return;
+                    }
+                    if (newPassword.length < 6) {
+                        errorEl.textContent = 'New password must be at least 6 characters.';
+                        return;
+                    }
+                    if (newPassword !== confirmPassword) {
+                        errorEl.textContent = 'New passwords do not match.';
+                        return;
+                    }
+                }
+
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<span class="spinner"></span> Saving...';
+                errorEl.textContent = '';
+
+                try {
+                    if (newPassword && firebaseReady && auth.currentUser) {
+                        const credential = firebase.auth.EmailAuthProvider.credential(
+                            auth.currentUser.email,
+                            currentPassword
+                        );
+                        await auth.currentUser.reauthenticateWithCredential(credential);
+                        await auth.currentUser.updatePassword(newPassword);
+                    }
+
+                    const updates = { name, dob: dobVal, age, country };
+                    Object.assign(APP.user, updates);
+                    if (firebaseReady && APP.uid) {
+                        await dbUpdate(`users/${APP.uid}/profile`, updates);
+                        if (APP.settings.privacy === 'public') {
+                            await updatePublicProfile();
+                        }
+                    }
+                    saveAllLocal();
+                    showToast('✅ Profile saved!');
+                    renderProfileForm();
+                } catch (err) {
+                    console.error('Profile save error:', err);
+                    if (err.code === 'auth/wrong-password') {
+                        errorEl.textContent = 'Current password is incorrect.';
+                    } else if (err.code === 'auth/requires-recent-login') {
+                        errorEl.textContent = 'Please log out and log in again to change password.';
+                    } else {
+                        errorEl.textContent = err.message || 'Error saving profile.';
+                    }
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '💾 Save profile';
+                }
+            }
+
+            const originalRefreshSettings = refreshSettings;
+            refreshSettings = function() {
+                originalRefreshSettings();
+                renderProfileForm();
+            };
+
+            function refreshSettingsOriginal() {
+                document.getElementById('privacy-options').innerHTML=[
+                    {value:'private',label:'🔒 Private',desc:'Only you'},
+                    {value:'friends-only',label:'👥 Friends',desc:'Only friends'},
+                    {value:'public',label:'🌎 Public',desc:'Anyone'}].map(o=>`<div class="privacy-option ${APP.settings.privacy===o.value?'selected':''}" onclick="setPrivacy('${o.value}')"><strong>${o.label}</strong><br><small>${o.desc}</small></div>`).join('');
+                document.getElementById('visibility-toggles').innerHTML=`
+                    <div class="setting-row"><span>Hide Age</span><label class="toggle-switch"><input type="checkbox" ${APP.settings.hideAge?'checked':''} onchange="toggleSetting('hideAge')"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-row"><span>Hide Country</span><label class="toggle-switch"><input type="checkbox" ${APP.settings.hideCountry?'checked':''} onchange="toggleSetting('hideCountry')"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-row"><span>Hide Calendar</span><label class="toggle-switch"><input type="checkbox" ${APP.settings.hideCalendar?'checked':''} onchange="toggleSetting('hideCalendar')"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-row"><span>Hide statistics</span><label class="toggle-switch"><input type="checkbox" ${APP.settings.hideStats?'checked':''} onchange="toggleSetting('hideStats')"><span class="toggle-slider"></span></label></div>`;
+            }
+            var refreshSettings = function() {
+                refreshSettingsOriginal();
+                renderProfileForm();
+            };
+            async function setPrivacy(v) { APP.settings.privacy=v; saveAllLocal(); await syncSettingsToFirebase(); refreshSettings(); showToast('Privacy: '+v); }
+            async function toggleSetting(k) { APP.settings[k]=!APP.settings[k]; saveAllLocal(); await syncSettingsToFirebase(); }
+
+            function checkTodayReminder() {
+                if(!APP.user) return; const todayKey=new Date().toISOString().split('T')[0];
+                if(!APP.calendarData[todayKey]||APP.calendarData[todayKey]==='gold') {
+                    const hour=new Date().getHours(); if(hour>=18||hour<3) { const last=APP.lastReminderTime||0; if(Date.now()-last>3600000){ triggerReminder(); APP.lastReminderTime=Date.now(); saveAllLocal(); } }
+                    const badge=document.getElementById('notif-badge-dot'); if(badge&&hour>=16) badge.style.display='block';
+                } else { const badge=document.getElementById('notif-badge-dot'); if(badge) badge.style.display='none'; }
+            }
+            function triggerReminder() {
+                showToast('🎨 Your day is still blank. Paint it!');
+                if(APP.notificationPermission==='granted') {
+                    try{new Notification('Liva',{body:'Your day is still blank.',icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%235b8def"/></svg>',tag:'lc'});}catch(e){}
+                }
+                APP.notifications.push({message:'Day still blank',time:Date.now(),read:false}); saveAllLocal();
+            }
+            function setupNotifications() {
+                if('Notification' in window && Notification.permission==='default') setTimeout(()=>Notification.requestPermission().then(p=>{APP.notificationPermission=p; if(p==='granted')showToast('🔔 Notifications on!');}),3000);
+                else if('Notification' in window) APP.notificationPermission=Notification.permission;
+            }
+            function showNotifications() { const recent=APP.notifications.slice(-5).reverse(); alert('🔔 Notifications:\n\n'+(recent.map(n=>'• '+n.message).join('\n')||'None')); APP.notifications.forEach(n=>n.read=true); document.getElementById('notif-badge-dot').style.display='none'; saveAllLocal(); }
+
+            function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t._timeout); t._timeout=setTimeout(()=>t.classList.add('hidden'),3000); }
+
+            if(firebaseReady&&auth) auth.onAuthStateChanged(async (fbUser)=>{
+                if(fbUser) { APP.uid=fbUser.uid; const profile=await dbGet(`users/${fbUser.uid}/profile`); if(profile) { APP.user=profile; await loadFromFirebase(); saveAllLocal(); showMainApp(); refreshAll(); } else if(APP.user&&APP.uid===fbUser.uid) { showMainApp(); refreshAll(); } }
+            });
+
+            function init() {
+                loadAllLocal(); applyTheme();
+                if(APP.user&&APP.uid) {
+                    if(firebaseReady&&auth&&auth.currentUser&&auth.currentUser.uid===APP.uid) { loadFromFirebase().then(()=>{showMainApp();refreshAll();}); }
+                    else if(APP.uid==='local_demo') { showMainApp();refreshAll(); }
+                    else if(firebaseReady&&auth) { showAuthScreen(); } else { showMainApp();refreshAll();showToast('💾 Offline mode'); }
+                } else showAuthScreen();
+                setInterval(checkTodayReminder,60000); setupNotifications(); checkTodayReminder();
+                document.getElementById('reason-modal').addEventListener('click', function(e) { if(e.target === this) closeReasonModal(); });
+            }
+            document.addEventListener('DOMContentLoaded',()=>{ init(); switchAuthTab('login'); document.getElementById('reflection-modal').addEventListener('click',function(e){if(e.target===this)closeReflectionModal();}); document.addEventListener('click',(e)=>{if(!e.target.closest('.day-cell'))hideCellTooltip();}); });
+
+            window.switchAuthTab=switchAuthTab; window.calcAuthAge=calcAuthAge; window.handleAuth=handleAuth; window.signInWithGoogle=signInWithGoogle; window.logout=logout; window.toggleTheme=toggleTheme; window.switchScreen=switchScreen; window.zoomCalendar=zoomCalendar;
+            window.resetZoom=resetZoom; window.prevMonth=prevMonth; window.nextMonth=nextMonth;
+            window.onCellClick=onCellClick; window.showCellTooltip=showCellTooltip; window.hideCellTooltip=hideCellTooltip;
+            window.openReflectionModal=openReflectionModal; window.closeReflectionModal=closeReflectionModal; window.reflectDay=reflectDay;
+            window.saveReason=saveReason; window.skipReason=skipReason;
+            window.addTask=addTask; window.toggleTask=toggleTask; window.deleteTask=deleteTask;
+            window.prevTaskDay=prevTaskDay; window.nextTaskDay=nextTaskDay;
+            window.switchFriendsTab=switchFriendsTab; window.sendFriendRequest=sendFriendRequest;
+            window.acceptFriendRequest=acceptFriendRequest; window.rejectFriendRequest=rejectFriendRequest;
+            window.removeFriend=removeFriend; window.toggleFriendExpand=toggleFriendExpand;
+            window.filterMyFriends=filterMyFriends; window.filterDiscoverUsers=filterDiscoverUsers; window.filterRequestUsers=filterRequestUsers;
+            window.saveProfile=saveProfile; window.updateProfileAge=updateProfileAge;
+            window.setPrivacy=setPrivacy; window.toggleSetting=toggleSetting; window.showNotifications=showNotifications;
+        })();
+    </script>
+
+    <!-- ==================== SKELETON LOADER LOGIC ==================== -->
+    <script>
+        (function() {
+            const skeleton = document.getElementById('skeleton-loader');
+            const mainApp = document.getElementById('main-app');
+
+            if (!skeleton || !mainApp) return;
+
+            function hideSkeleton() {
+                if (skeleton.style.display === 'none') return;
+                skeleton.classList.add('fade-out');
+                skeleton.addEventListener('transitionend', function handler() {
+                    skeleton.removeEventListener('transitionend', handler);
+                    skeleton.style.display = 'none';
+                });
+                setTimeout(() => {
+                    if (skeleton.style.display !== 'none') {
+                        skeleton.style.display = 'none';
+                    }
+                }, 500);
+            }
+
+            const observer = new MutationObserver((mutations) => {
+                for (const mutation of mutations) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                        if (mainApp.classList.contains('active')) {
+                            requestAnimationFrame(() => {
+                                hideSkeleton();
+                            });
+                            observer.disconnect();
+                            break;
+                        }
+                    }
+                }
+            });
+
+            observer.observe(mainApp, { attributes: true, attributeFilter: ['class'] });
+
+            if (mainApp.classList.contains('active')) {
+                hideSkeleton();
+            }
+
+            setTimeout(() => {
+                if (skeleton.style.display !== 'none') {
+                    hideSkeleton();
+                }
+            }, 8000);
+        })();
+    </script>
+
+    <!-- ==================== FIX: SCROLL INPUT INTO VIEW ON MOBILE KEYBOARD ==================== -->
+    <script>
+        (function() {
+            function scrollActiveIntoView() {
+                const el = document.activeElement;
+                if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) {
+                    setTimeout(() => {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                }
+            }
+            document.addEventListener('focusin', scrollActiveIntoView);
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', scrollActiveIntoView);
+            }
+        })();
+    </script>
+</body>
+</html>
